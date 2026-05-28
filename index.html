@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<!-- saved from url=(0063)file:///D:/Usuarios/clucero/Downloads/plan_estrategico_lla.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan Estratégico · Infraestructura · FLA Córdoba</title>
+<link href="./index_files/css2" rel="stylesheet">
+<link rel="stylesheet" href="./index_files/all.min.css">
+<script src="./index_files/chart.umd.js.descargar"></script>
+<script src="./index_files/jspdf.umd.min.js.descargar"></script>
+<script src="./index_files/html2canvas.min.js.descargar"></script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getDatabase, ref, set, get, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+  const firebaseConfig = {
+    apiKey: "AIzaSyBvE7RSYKS4gmwcq48FttdR55fIjcj9dbU",
+    authDomain: "epec---capacitaciones.firebaseapp.com",
+    databaseURL: "https://epec---capacitaciones-default-rtdb.firebaseio.com",
+    projectId: "epec---capacitaciones",
+    storageBucket: "epec---capacitaciones.firebasestorage.app",
+    messagingSenderId: "990909328558",
+    appId: "1:990909328558:web:ead9e4118a814e0d20513f"
+  };
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+  window._db = db;
+  window._ref = ref;
+  window._set = set;
+  window._get = get;
+  window._push = push;
+  window._onValue = onValue;
+  window._remove = remove;
+  window._dbReady = true;
+  document.dispatchEvent(new Event('dbready'));
+</script>
+<style>
+:root {
+  --lila: #8B5CF6;
+  --lila-d: #6D28D9;
+  --lila-l: #EDE9FE;
+  --lila-m: #C4B5FD;
+  --rosa: #F9A8D4;
+  --rosa-l: #FDF2F8;
+  --menta: #A7F3D0;
+  --menta-l: #ECFDF5;
+  --cielo: #BAE6FD;
+  --cielo-l: #F0F9FF;
+  --duraz: #FED7AA;
+  --duraz-l: #FFF7ED;
+  --lavanda: #DDD6FE;
+  --lavanda-l: #F5F3FF;
+  --amarillo: #FDE68A;
+  --text: #1E1B4B;
+  --text2: #6B7280;
+  --border: #E5E7EB;
+  --white: #ffffff;
+  --bg: #F8F7FF;
+  --card: #ffffff;
+  --success: #10B981;
+  --warn: #F59E0B;
+  --danger: #EF4444;
+  --info: #3B82F6;
+  --shadow: 0 1px 3px rgba(139,92,246,0.08), 0 4px 16px rgba(139,92,246,0.06);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+/* HEADER */
+.app-header {
+  background: linear-gradient(135deg, #6D28D9 0%, #8B5CF6 50%, #A78BFA 100%);
+  padding: 0 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px; position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 20px rgba(109,40,217,0.3);
+}
+.app-header .logo { display: flex; align-items: center; gap: 12px; }
+.app-header .logo-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; color: white;
+}
+.app-header h1 { color: white; font-size: 15px; font-weight: 600; line-height: 1.3; }
+.app-header h1 span { display: block; font-size: 11px; font-weight: 300; opacity: 0.8; }
+.live-badge {
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.15); border-radius: 20px;
+  padding: 4px 12px; font-size: 12px; color: white;
+}
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: #A7F3D0; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+/* NAV TABS */
+.nav-tabs {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  display: flex; overflow-x: auto;
+  padding: 0 1.5rem;
+  gap: 0;
+  position: sticky; top: 64px; z-index: 99;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.nav-tabs::-webkit-scrollbar { height: 0; }
+.nav-tab {
+  display: flex; align-items: center; gap: 7px;
+  padding: 0 18px; height: 48px;
+  font-size: 13px; font-weight: 500; color: var(--text2);
+  cursor: pointer; border: none; background: none;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap; transition: all 0.2s;
+}
+.nav-tab:hover { color: var(--lila); background: var(--lavanda-l); }
+.nav-tab.active { color: var(--lila-d); border-bottom-color: var(--lila); }
+.nav-tab i { font-size: 15px; }
+
+/* MAIN */
+.main { padding: 1.5rem; max-width: 1400px; margin: 0 auto; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* CARDS */
+.card {
+  background: var(--card); border-radius: 14px;
+  border: 1px solid var(--border);
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 14px; font-weight: 600; color: var(--text2);
+  text-transform: uppercase; letter-spacing: 0.05em;
+  margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;
+}
+.card-title i { color: var(--lila); }
+
+/* KPI GRID */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.kpi-card {
+  background: var(--card); border-radius: 14px; padding: 1.25rem;
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.kpi-label { font-size: 12px; color: var(--text2); font-weight: 500; }
+.kpi-value { font-size: 28px; font-weight: 600; color: var(--lila-d); font-family: 'DM Serif Display', serif; }
+.kpi-sub { font-size: 11px; color: var(--text2); }
+.kpi-bar { height: 4px; border-radius: 2px; background: var(--lavanda); margin-top: 4px; }
+.kpi-bar-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--lila-m), var(--lila)); transition: width 0.8s ease; }
+
+/* GRID LAYOUTS */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.25rem; }
+.grid-auto { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 1.25rem; }
+@media(max-width:768px) { .grid-2,.grid-3 { grid-template-columns: 1fr; } }
+
+/* AREA CARDS */
+.area-card {
+  border-radius: 14px; border: 1px solid var(--border);
+  overflow: hidden; box-shadow: var(--shadow);
+  background: var(--card);
+}
+.area-header {
+  padding: 1rem 1.25rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.area-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.area-name { font-size: 15px; font-weight: 600; }
+.area-coord { font-size: 12px; color: var(--text2); margin-top: 2px; }
+.area-body { padding: 0 1.25rem 1.25rem; }
+.progress-bar-wrap { margin-top: 8px; }
+.prog-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+.prog-track { height: 8px; border-radius: 4px; background: var(--lavanda); }
+.prog-fill { height: 100%; border-radius: 4px; transition: width 1s ease; }
+.area-okrs { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.okr-item {
+  font-size: 12px; padding: 6px 10px; border-radius: 8px;
+  border-left: 3px solid var(--lila-m);
+  background: var(--lavanda-l); color: var(--text);
+}
+.okr-item strong { color: var(--lila-d); }
+.status-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 9px; border-radius: 20px; font-size: 11px; font-weight: 500;
+}
+.badge-verde { background: var(--menta-l); color: #065F46; }
+.badge-amarillo { background: #FFFBEB; color: #92400E; }
+.badge-rojo { background: #FEF2F2; color: #991B1B; }
+.badge-lila { background: var(--lavanda-l); color: var(--lila-d); }
+
+/* FORM */
+.form-group { margin-bottom: 1rem; }
+.form-label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 5px; color: var(--text); }
+.form-control {
+  width: 100%; padding: 9px 12px; border-radius: 9px;
+  border: 1px solid var(--border); font-size: 14px;
+  font-family: 'DM Sans', sans-serif; color: var(--text);
+  background: var(--white); outline: none; transition: border 0.2s;
+}
+.form-control:focus { border-color: var(--lila-m); box-shadow: 0 0 0 3px rgba(139,92,246,0.1); }
+select.form-control { cursor: pointer; }
+textarea.form-control { resize: vertical; min-height: 80px; }
+
+/* BUTTONS */
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 18px; border-radius: 9px; font-size: 14px;
+  font-weight: 500; cursor: pointer; border: none; transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn-primary { background: linear-gradient(135deg,var(--lila-d),var(--lila)); color: white; }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(109,40,217,0.3); }
+.btn-outline { background: var(--white); border: 1px solid var(--border); color: var(--text); }
+.btn-outline:hover { background: var(--lavanda-l); border-color: var(--lila-m); }
+.btn-danger { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+.btn-danger:hover { background: #FEE2E2; }
+.btn-sm { padding: 6px 12px; font-size: 12px; }
+.btn-success { background: var(--menta-l); color: #065F46; border: 1px solid #A7F3D0; }
+
+/* GANTT */
+.gantt-wrap { overflow-x: auto; }
+.gantt-table { min-width: 900px; border-collapse: collapse; width: 100%; font-size: 13px; }
+.gantt-table th {
+  background: var(--lavanda-l); padding: 8px 12px;
+  font-weight: 500; font-size: 12px; color: var(--text2);
+  border: 1px solid var(--border); text-align: left;
+}
+.gantt-table td { padding: 6px 8px; border: 1px solid var(--border); vertical-align: middle; }
+.gantt-row:hover td { background: var(--lavanda-l); }
+.gantt-bar-cell { padding: 4px 6px !important; }
+.gantt-bar-container { position: relative; height: 22px; }
+.gantt-bar {
+  position: absolute; height: 22px; border-radius: 4px;
+  display: flex; align-items: center; padding: 0 6px;
+  font-size: 11px; font-weight: 500; color: white; overflow: hidden;
+  transition: opacity 0.2s;
+}
+.gantt-bar:hover { opacity: 0.85; }
+.q-header { text-align: center; font-size: 11px; font-weight: 600; color: var(--lila-d); background: var(--lavanda-l) !important; }
+
+/* CALENDAR */
+.cal-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 2px; }
+.cal-day-header { text-align: center; font-size: 11px; font-weight: 600; color: var(--text2); padding: 6px; }
+.cal-day {
+  min-height: 80px; border-radius: 8px; padding: 6px;
+  border: 1px solid transparent; cursor: pointer; transition: all 0.15s;
+  background: var(--white);
+}
+.cal-day:hover { border-color: var(--lila-m); background: var(--lavanda-l); }
+.cal-day.today { border-color: var(--lila); background: var(--lavanda-l); }
+.cal-day.other-month { opacity: 0.35; }
+.cal-day .day-num { font-size: 13px; font-weight: 500; margin-bottom: 4px; color: var(--text); }
+.cal-day.today .day-num { color: var(--lila-d); font-weight: 700; }
+.cal-event {
+  font-size: 10px; padding: 2px 5px; border-radius: 4px;
+  margin-bottom: 2px; overflow: hidden; white-space: nowrap;
+  text-overflow: ellipsis; font-weight: 500;
+}
+.event-reunion { background: var(--lavanda); color: var(--lila-d); }
+.event-entrega { background: var(--menta); color: #065F46; }
+.event-hito { background: var(--rosa); color: #9D174D; }
+
+/* UPDATES FEED */
+.update-feed { display: flex; flex-direction: column; gap: 10px; }
+.update-item {
+  display: flex; gap: 12px; padding: 12px;
+  border-radius: 10px; background: var(--lavanda-l);
+  border: 1px solid var(--lavanda);
+}
+.update-avatar {
+  width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600; color: white;
+}
+.update-body { flex: 1; }
+.update-meta { font-size: 11px; color: var(--text2); margin-top: 3px; }
+.update-text { font-size: 13px; color: var(--text); margin-top: 2px; }
+
+/* TABLE */
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.data-table th {
+  background: var(--lavanda-l); padding: 10px 12px;
+  font-weight: 500; font-size: 12px; color: var(--text2);
+  border-bottom: 1px solid var(--border); text-align: left;
+}
+.data-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: var(--lavanda-l); }
+
+/* SECTION TITLE */
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px; color: var(--lila-d); margin-bottom: 1.25rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-title i { font-size: 20px; color: var(--lila); }
+
+/* PAGE HEADER */
+.page-header {
+  background: linear-gradient(135deg, var(--lavanda-l) 0%, var(--rosa-l) 100%);
+  border: 1px solid var(--lavanda);
+  border-radius: 16px; padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+}
+.page-header-left h2 { font-family: 'DM Serif Display',serif; font-size: 20px; color: var(--lila-d); }
+.page-header-left p { font-size: 13px; color: var(--text2); margin-top: 4px; }
+
+/* ALERT */
+.alert { padding: 12px 16px; border-radius: 10px; font-size: 13px; margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 10px; }
+.alert-info { background: var(--cielo-l); border: 1px solid var(--cielo); color: #075985; }
+.alert-success { background: var(--menta-l); border: 1px solid var(--menta); color: #065F46; }
+
+/* MODAL */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(109,40,217,0.2);
+  backdrop-filter: blur(4px); z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--white); border-radius: 16px;
+  padding: 2rem; max-width: 500px; width: 90%;
+  box-shadow: 0 20px 60px rgba(109,40,217,0.2);
+  transform: translateY(10px); transition: transform 0.2s;
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+.modal-title { font-family: 'DM Serif Display',serif; font-size: 20px; color: var(--lila-d); margin-bottom: 1.25rem; }
+
+/* CHART CONTAINER */
+.chart-container { position: relative; width: 100%; }
+
+/* SEPARATOR */
+.sep { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+
+/* SCROLLABLE */
+.scrollable { overflow-y: auto; max-height: 400px; }
+
+/* NOTIFICATION */
+.toast {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 300;
+  background: var(--lila-d); color: white; padding: 12px 20px;
+  border-radius: 10px; font-size: 14px; font-weight: 500;
+  box-shadow: 0 8px 24px rgba(109,40,217,0.4);
+  transform: translateY(20px); opacity: 0;
+  transition: all 0.3s; pointer-events: none;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* PDF REPORT */
+#pdf-preview { background: white; padding: 2rem; border-radius: 14px; border: 1px solid var(--border); }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="app-header">
+  <div class="logo">
+    <div class="logo-icon"><i class="fas fa-landmark"></i></div>
+    <h1>Comisión Técnica de Infraestructura
+      <span>Fundación La Libertad Avanza · Córdoba</span>
+    </h1>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <div class="live-badge"><div class="live-dot"></div> EN VIVO</div>
+    <div style="color:white;font-size:12px;opacity:0.8" id="header-date">miércoles, 27 de mayo de 2026</div>
+  </div>
+</header>
+
+<!-- TABS -->
+<nav class="nav-tabs" role="tablist">
+  <button class="nav-tab active" onclick="showTab(&#39;dashboard&#39;)" role="tab"><i class="fas fa-chart-pie"></i> Dashboard</button>
+  <button class="nav-tab" onclick="showTab(&#39;areas&#39;)" role="tab"><i class="fas fa-layer-group"></i> Áreas</button>
+  <button class="nav-tab" onclick="showTab(&#39;registrar&#39;)" role="tab"><i class="fas fa-plus-circle"></i> Registrar Avance</button>
+  <button class="nav-tab" onclick="showTab(&#39;gantt&#39;)" role="tab"><i class="fas fa-stream"></i> Gantt</button>
+  <button class="nav-tab" onclick="showTab(&#39;calendario&#39;)" role="tab"><i class="fas fa-calendar-alt"></i> Calendario</button>
+  <button class="nav-tab" onclick="showTab(&#39;okrs&#39;)" role="tab"><i class="fas fa-bullseye"></i> OKRs</button>
+  <button class="nav-tab" onclick="showTab(&#39;equipo&#39;)" role="tab"><i class="fas fa-users"></i> Equipo</button>
+  <button class="nav-tab" onclick="showTab(&#39;reportes&#39;)" role="tab"><i class="fas fa-file-pdf"></i> Reportes PDF</button>
+</nav>
+
+<main class="main">
+
+<!-- ==================== DASHBOARD ==================== -->
+<section id="tab-dashboard" class="tab-content active">
+  <div class="page-header">
+    <div class="page-header-left">
+      <h2>Tablero de Seguimiento · Plan Estratégico</h2>
+      <p>Visualización en tiempo real del avance por áreas · Ciclo anual 2025–2026</p>
+    </div>
+    <button class="btn btn-primary btn-sm" onclick="refreshAll()"><i class="fas fa-sync-alt"></i> Actualizar</button>
+  </div>
+
+  <div class="kpi-grid" id="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Avance Global</div>
+      <div class="kpi-value" id="kpi-avance">35%</div>
+      <div class="kpi-bar"><div class="kpi-bar-fill" id="kpi-avance-bar" style="width: 35%;"></div></div>
+      <div class="kpi-sub">del plan estratégico</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Áreas Activas</div>
+      <div class="kpi-value">6</div>
+      <div class="kpi-sub">Vial · Hídrica · Energía · Gas · Telecom · Transporte</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">OKRs en Curso</div>
+      <div class="kpi-value" id="kpi-okrs">16</div>
+      <div class="kpi-sub">de 15 resultados clave</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Actualizaciones</div>
+      <div class="kpi-value" id="kpi-updates">0</div>
+      <div class="kpi-sub">registros de avance totales</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Próximo Hito</div>
+      <div class="kpi-value" style="font-size:18px" id="kpi-hito">Q2</div>
+      <div class="kpi-sub">Propuestas de política pública</div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:1.25rem">
+    <div class="card">
+      <div class="card-title"><i class="fas fa-chart-bar"></i> Avance por Área</div>
+      <div class="chart-container" style="height:260px">
+        <canvas id="chart-areas" aria-label="Avance por área técnica" style="box-sizing: border-box; display: block; height: 260px; width: 564px;" width="564" height="260">Gráfico de avance por área</canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="fas fa-circle-dot"></i> Estado de OKRs</div>
+      <div class="chart-container" style="height:260px">
+        <canvas id="chart-okrs-status" aria-label="Estado de los OKRs" style="box-sizing: border-box; display: block; height: 260px; width: 564px;" width="564" height="260">Distribución de estados de OKRs</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title"><i class="fas fa-clock-rotate-left"></i> Últimos Avances</div>
+      <div class="update-feed scrollable" id="feed-dashboard"><div style="text-align:center;padding:2rem;color:var(--text2);font-size:13px"><i class="fas fa-inbox"></i><br>Sin avances registrados aún</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="fas fa-chart-line"></i> Tendencia Trimestral</div>
+      <div class="chart-container" style="height:240px">
+        <canvas id="chart-trend" aria-label="Tendencia trimestral de avance" style="box-sizing: border-box; display: block; height: 240px; width: 564px;" width="564" height="240">Tendencia de avance por trimestre</canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ÁREAS ==================== -->
+<section id="tab-areas" class="tab-content">
+  <div class="page-header">
+    <div class="page-header-left">
+      <h2>Áreas Técnicas</h2>
+      <p>Estado detallado de cada equipo especializado de la comisión</p>
+    </div>
+  </div>
+  <div class="grid-auto" id="areas-grid">
+    <div class="area-card">
+      <div class="area-header" style="background:#EDE9FE;border-bottom:1px solid #8B5CF622">
+        <div class="area-icon" style="background:#8B5CF622;color:#8B5CF6"><i class="fas fa-road"></i></div>
+        <div>
+          <div class="area-name" style="color:#8B5CF6">Área Vial</div>
+          <div class="area-coord"><i class="fas fa-user" style="font-size:10px"></i> Coord. Asignado</div>
+        </div>
+        <div style="margin-left:auto"><span class="status-badge badge-rojo">Requiere atención</span></div>
+      </div>
+      <div class="area-body">
+        <div style="font-size:12px;color:var(--text2);margin-top:8px">Autopistas, rutas provinciales, puentes, caminos rurales, concesiones y peajes</div>
+        <div class="progress-bar-wrap">
+          <div class="prog-label"><span style="font-size:12px;font-weight:500">Avance general</span><span style="font-weight:600;color:#8B5CF6">35%</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:35%;background:linear-gradient(90deg,#8B5CF688,#8B5CF6)"></div></div>
+        </div>
+        <div class="area-okrs"><div class="okr-item"><strong>KR1.6 </strong>— Relevamiento vial completo</div><div class="okr-item"><strong>KR2.1 </strong>— Documento política pública vial</div></div>
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button class="btn btn-outline btn-sm" onclick="showTab(&#39;registrar&#39;)"><i class="fas fa-plus"></i> Cargar avance</button>
+        </div>
+      </div>
+    </div>
+    <div class="area-card">
+      <div class="area-header" style="background:#EFF6FF;border-bottom:1px solid #3B82F622">
+        <div class="area-icon" style="background:#3B82F622;color:#3B82F6"><i class="fas fa-droplet"></i></div>
+        <div>
+          <div class="area-name" style="color:#3B82F6">Área Hídrica</div>
+          <div class="area-coord"><i class="fas fa-user" style="font-size:10px"></i> Coord. Asignado</div>
+        </div>
+        <div style="margin-left:auto"><span class="status-badge badge-amarillo">En desarrollo</span></div>
+      </div>
+      <div class="area-body">
+        <div style="font-size:12px;color:var(--text2);margin-top:8px">Diques, ríos, cursos menores, Aguas Cordobesas, cooperativas y ERSEP</div>
+        <div class="progress-bar-wrap">
+          <div class="prog-label"><span style="font-size:12px;font-weight:500">Avance general</span><span style="font-weight:600;color:#3B82F6">42%</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:42%;background:linear-gradient(90deg,#3B82F688,#3B82F6)"></div></div>
+        </div>
+        <div class="area-okrs"><div class="okr-item"><strong>KR1.2 </strong>— Relevamiento 100% subsistemas</div><div class="okr-item"><strong>KR2.1 </strong>— Documento política hídrica</div></div>
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button class="btn btn-outline btn-sm" onclick="showTab(&#39;registrar&#39;)"><i class="fas fa-plus"></i> Cargar avance</button>
+        </div>
+      </div>
+    </div>
+    <div class="area-card">
+      <div class="area-header" style="background:#FFFBEB;border-bottom:1px solid #F59E0B22">
+        <div class="area-icon" style="background:#F59E0B22;color:#F59E0B"><i class="fas fa-bolt"></i></div>
+        <div>
+          <div class="area-name" style="color:#F59E0B">Área Energía Eléctrica</div>
+          <div class="area-coord"><i class="fas fa-user" style="font-size:10px"></i> Coord. Asignado</div>
+        </div>
+        <div style="margin-left:auto"><span class="status-badge badge-amarillo">En desarrollo</span></div>
+      </div>
+      <div class="area-body">
+        <div style="font-size:12px;color:var(--text2);margin-top:8px">EPEC, cooperativas, ENRE, ENRGE, ERSEP, CAMESA. Solar, eólica, biogás</div>
+        <div class="progress-bar-wrap">
+          <div class="prog-label"><span style="font-size:12px;font-weight:500">Avance general</span><span style="font-weight:600;color:#F59E0B">50%</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:50%;background:linear-gradient(90deg,#F59E0B88,#F59E0B)"></div></div>
+        </div>
+        <div class="area-okrs"><div class="okr-item"><strong>KR1.4 </strong>— Diagnóstico matriz energética</div><div class="okr-item"><strong>KR2.4 </strong>— Reforma regulatoria</div></div>
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button class="btn btn-outline btn-sm" onclick="showTab(&#39;registrar&#39;)"><i class="fas fa-plus"></i> Cargar avance</button>
+        </div>
+      </div>
+    </div>
+    <div class="area-card">
+      <div class="area-header" style="background:#FEF2F2;border-bottom:1px solid #EF444422">
+        <div class="area-icon" style="background:#EF444422;color:#EF4444"><i class="fas fa-fire-flame-curved"></i></div>
+        <div>
+          <div class="area-name" style="color:#EF4444">Área Gas</div>
+          <div class="area-coord"><i class="fas fa-user" style="font-size:10px"></i> Coord. Asignado</div>
+        </div>
+        <div style="margin-left:auto"><span class="status-badge badge-rojo">Requiere atención</span></div>
+      </div>
+      <div class="area-body">
+        <div style="font-size:12px;color:var(--text2);margin-top:8px">Red de gas, biogás, Ecogas, Energas, ENRGE. Cobertura y tarifas</div>
+        <div class="progress-bar-wrap">
+          <div class="prog-label"><span style="font-size:12px;font-weight:500">Avance general</span><span style="font-weight:600;color:#EF4444">30%</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:30%;background:linear-gradient(90deg,#EF444488,#EF4444)"></div></div>
+        </div>
+        <div class="area-okrs"><div class="okr-item"><strong>KR1.3 </strong>— Mapa de estado de la red</div><div class="okr-item"><strong>KR2.4 </strong>— Propuesta regulatoria</div></div>
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button class="btn btn-outline btn-sm" onclick="showTab(&#39;registrar&#39;)"><i class="fas fa-plus"></i> Cargar avance</button>
+        </div>
+      </div>
+    </div>
+    <div class="area-card">
+      <div class="area-header" style="background:#ECFDF5;border-bottom:1px solid #10B98122">
+        <div class="area-icon" style="background:#10B98122;color:#10B981"><i class="fas fa-satellite-dish"></i></div>
+        <div>
+          <div class="area-name" style="color:#10B981">Área Telecomunicaciones</div>
+          <div class="area-coord"><i class="fas fa-user" style="font-size:10px"></i> Coord. Asignado</div>
+        </div>
+        <div style="margin-left:auto"><span class="status-badge badge-rojo">Requiere atención</span></div>
+      </div>
+      <div class="area-body">
+        <div style="font-size:12px;color:var(--text2);margin-top:8px">Fibra óptica, antenas, EPEC Telecom, corredores Ecogas Norte. Brechas digitales</div>
+        <div class="progress-bar-wrap">
+          <div class="prog-label"><span style="font-size:12px;font-weight:500">Avance general</span><span style="font-weight:600;color:#10B981">25%</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:25%;background:linear-gradient(90deg,#10B98188,#10B981)"></div></div>
+        </div>
+        <div class="area-okrs"><div class="okr-item"><strong>KR1.5 </strong>— Informe cobertura y redundancia</div><div class="okr-item"><strong>KR2.1 </strong>— Propuestas de mejora</div></div>
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button class="btn btn-outline btn-sm" onclick="showTab(&#39;registrar&#39;)"><i class="fas fa-plus"></i> Cargar avance</button>
+        </div>
+      </div>
+    </div>
+    <div class="area-card">
+      <div class="area-header" style="background:#FDF2F8;border-bottom:1px solid #EC489922">
+        <div class="area-icon" style="background:#EC489922;color:#EC4899"><i class="fas fa-bus"></i></div>
+        <div>
+          <div class="area-name" style="color:#EC4899">Área Transporte Terrestre</div>
+          <div class="area-coord"><i class="fas fa-user" style="font-size:10px"></i> Coord. Asignado</div>
+        </div>
+        <div style="margin-left:auto"><span class="status-badge badge-rojo">Requiere atención</span></div>
+      </div>
+      <div class="area-body">
+        <div style="font-size:12px;color:var(--text2);margin-top:8px">Transporte de carga y pasajeros, concesiones, tarifas y marcos regulatorios</div>
+        <div class="progress-bar-wrap">
+          <div class="prog-label"><span style="font-size:12px;font-weight:500">Avance general</span><span style="font-weight:600;color:#EC4899">28%</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:28%;background:linear-gradient(90deg,#EC489988,#EC4899)"></div></div>
+        </div>
+        <div class="area-okrs"><div class="okr-item"><strong>KR1.7 </strong>— Mapa transporte carga/pasajeros</div><div class="okr-item"><strong>KR2.1 </strong>— Informe técnico aprobado</div></div>
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button class="btn btn-outline btn-sm" onclick="showTab(&#39;registrar&#39;)"><i class="fas fa-plus"></i> Cargar avance</button>
+        </div>
+      </div>
+    </div></div>
+</section>
+
+<!-- ==================== REGISTRAR ==================== -->
+<section id="tab-registrar" class="tab-content">
+  <div class="page-header">
+    <div class="page-header-left">
+      <h2>Registrar Avance</h2>
+      <p>Cada responsable de área puede cargar información actualizada</p>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title"><i class="fas fa-pen-to-square"></i> Nueva Actualización</div>
+      <div class="form-group">
+        <label class="form-label">Área Técnica</label>
+        <select class="form-control" id="reg-area">
+          <option value="">Seleccionar área...</option>
+          <option value="vial">🛣️ Área Vial</option>
+          <option value="hidrica">💧 Área Hídrica</option>
+          <option value="energia">⚡ Área Energía Eléctrica</option>
+          <option value="gas">🔥 Área Gas</option>
+          <option value="telecom">📡 Área Telecomunicaciones</option>
+          <option value="transporte">🚌 Área Transporte Terrestre</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Responsable / Autor</label>
+        <input type="text" class="form-control" id="reg-autor" placeholder="Nombre del responsable...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tipo de Actualización</label>
+        <select class="form-control" id="reg-tipo">
+          <option value="avance">📈 Avance de tarea</option>
+          <option value="informe">📄 Informe entregado</option>
+          <option value="reunion">🤝 Reunión realizada</option>
+          <option value="alerta">⚠️ Alerta / Obstáculo</option>
+          <option value="hito">🏆 Hito alcanzado</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">OKR Relacionado</label>
+        <select class="form-control" id="reg-okr">
+          <option value="">Sin OKR específico</option>
+          <option value="KR1.1">KR 1.1 — Presupuesto Provincial</option>
+          <option value="KR1.2">KR 1.2 — Agua / Hídrica</option>
+          <option value="KR1.3">KR 1.3 — Gas</option>
+          <option value="KR1.4">KR 1.4 — Energía Eléctrica</option>
+          <option value="KR1.5">KR 1.5 — Telecomunicaciones</option>
+          <option value="KR1.6">KR 1.6 — Vial</option>
+          <option value="KR1.7">KR 1.7 — Transporte</option>
+          <option value="KR2.1">KR 2.1 — Documentos política pública</option>
+          <option value="KR2.2">KR 2.2 — Respuesta DG</option>
+          <option value="KR2.3">KR 2.3 — Adopción propuestas</option>
+          <option value="KR2.4">KR 2.4 — Reforma regulatoria</option>
+          <option value="KR2.5">KR 2.5 — Plataforma de gobierno</option>
+          <option value="KR3.1">KR 3.1 — Operativa interna</option>
+          <option value="KR3.2">KR 3.2 — Talento</option>
+          <option value="KR3.3">KR 3.3 — Contención / Clima</option>
+          <option value="KR3.4">KR 3.4 — Especialistas</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">% de Avance del OKR</label>
+        <input type="range" class="form-control" id="reg-pct" min="0" max="100" step="5" value="0" oninput="document.getElementById(&#39;pct-display&#39;).textContent=this.value+&#39;%&#39;">
+        <div style="text-align:center;font-size:14px;font-weight:600;color:var(--lila-d);margin-top:4px" id="pct-display">0%</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Descripción del avance</label>
+        <textarea class="form-control" id="reg-desc" placeholder="Describe el avance, resultado o novedad..." rows="4"></textarea>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-primary" onclick="guardarAvance()"><i class="fas fa-save"></i> Guardar</button>
+        <button class="btn btn-outline" onclick="limpiarForm()"><i class="fas fa-eraser"></i> Limpiar</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="fas fa-list-check"></i> Avances Recientes</div>
+      <div class="update-feed scrollable" id="feed-registrar" style="max-height:500px"><div style="text-align:center;padding:2rem;color:var(--text2);font-size:13px"><i class="fas fa-inbox"></i><br>Sin avances registrados aún</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== GANTT ==================== -->
+<section id="tab-gantt" class="tab-content">
+  <div class="page-header">
+    <div class="page-header-left">
+      <h2>Cronograma Gantt · Plan Anual</h2>
+      <p>Visualización del roadmap de trabajo por área y trimestre · 2025–2026</p>
+    </div>
+    <div style="display:flex;gap:8px">
+      <span class="status-badge badge-verde">▮ En curso</span>
+      <span class="status-badge badge-amarillo">▮ Pendiente</span>
+      <span class="status-badge badge-rojo">▮ Demorado</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="gantt-wrap">
+      <table class="gantt-table" id="gantt-table">
+        <thead>
+          <tr>
+            <th style="width:160px">Área / Tarea</th>
+            <th style="width:100px">Responsable</th>
+            <th style="width:80px">Estado</th>
+            <th colspan="4" class="q-header" style="min-width:500px">Q1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Q2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Q3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Q4</th>
+          </tr>
+        </thead>
+        <tbody id="gantt-body"><tr class="gantt-row">
+      <td style="font-size:12px;font-weight:500">Relevamiento inicial</td>
+      <td style="font-size:11px;color:var(--text2)">Coord. Vial</td>
+      <td><span class="status-badge badge-verde" style="font-size:10px">En curso</span></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"><div class="gantt-bar" style="left:0%;width:50%;background:#10B981DD"></div></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+    </tr><tr class="gantt-row">
+      <td style="font-size:12px;font-weight:500">Informe de estado vial</td>
+      <td style="font-size:11px;color:var(--text2)">Coord. Vial</td>
+      <td><span class="status-badge badge-amarillo" style="font-size:10px">Pendiente</span></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"><div class="gantt-bar" style="left:10%;width:70%;background:#F59E0BDD"></div></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+    </tr><tr class="gantt-row">
+      <td style="font-size:12px;font-weight:500">Relevamiento subsistemas</td>
+      <td style="font-size:11px;color:var(--text2)">Coord. Hídrica</td>
+      <td><span class="status-badge badge-verde" style="font-size:10px">En curso</span></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"><div class="gantt-bar" style="left:0%;width:60%;background:#10B981DD"></div></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+    </tr><tr class="gantt-row">
+      <td style="font-size:12px;font-weight:500">Informes sectoriales</td>
+      <td style="font-size:11px;color:var(--text2)">Coord. Hídrica</td>
+      <td><span class="status-badge badge-verde" style="font-size:10px">En curso</span></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"><div class="gantt-bar" style="left:5%;width:70%;background:#10B981DD"></div></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+    </tr><tr class="gantt-row">
+      <td style="font-size:12px;font-weight:500">Diagnóstico matriz energética</td>
+      <td style="font-size:11px;color:var(--text2)">Coord. Energía</td>
+      <td><span class="status-badge badge-verde" style="font-size:10px">En curso</span></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"><div class="gantt-bar" style="left:5%;width:65%;background:#10B981DD"></div></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+    </tr><tr class="gantt-row">
+      <td style="font-size:12px;font-weight:500">Propuesta regulatoria EPEC</td>
+      <td style="font-size:11px;color:var(--text2)">Coord. Energía</td>
+      <td><span class="status-badge badge-amarillo" style="font-size:10px">Pendiente</span></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"><div class="gantt-bar" style="left:20%;width:70%;background:#F59E0BDD"></div></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+    </tr><tr class="gantt-row">
+      <td style="font-size:12px;font-weight:500">Mapa estado red de gas</td>
+      <td style="font-size:11px;color:var(--text2)">Coord. Gas</td>
+      <td><span class="status-badge badge-amarillo" style="font-size:10px">Pendiente</span></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"><div class="gantt-bar" style="left:0%;width:30%;background:#F59E0BDD"></div></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+    </tr><tr class="gantt-row">
+      <td style="font-size:12px;font-weight:500">Informe Ecogas/Energas</td>
+      <td style="font-size:11px;color:var(--text2)">Coord. Gas</td>
+      <td><span class="status-badge badge-amarillo" style="font-size:10px">Pendiente</span></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"><div class="gantt-bar" style="left:0%;width:50%;background:#F59E0BDD"></div></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+    </tr><tr class="gantt-row">
+      <td style="font-size:12px;font-weight:500">Relevamiento redes troncales</td>
+      <td style="font-size:11px;color:var(--text2)">Coord. Telecom</td>
+      <td><span class="status-badge badge-amarillo" style="font-size:10px">Pendiente</span></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"><div class="gantt-bar" style="left:0%;width:25%;background:#F59E0BDD"></div></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+    </tr><tr class="gantt-row">
+      <td style="font-size:12px;font-weight:500">Mapa transporte carga/pasajeros</td>
+      <td style="font-size:11px;color:var(--text2)">Coord. Transporte</td>
+      <td><span class="status-badge badge-amarillo" style="font-size:10px">Pendiente</span></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"><div class="gantt-bar" style="left:0%;width:20%;background:#F59E0BDD"></div></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+    </tr><tr class="gantt-row">
+      <td style="font-size:12px;font-weight:500">Plataforma de gobierno</td>
+      <td style="font-size:11px;color:var(--text2)">Federico Novaira</td>
+      <td><span class="status-badge badge-amarillo" style="font-size:10px">Pendiente</span></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"><div class="gantt-bar" style="left:10%;width:50%;background:#F59E0BDD"></div></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"><div class="gantt-bar" style="left:60%;width:40%;background:#F59E0BDD"></div></div></td>
+    </tr><tr class="gantt-row">
+      <td style="font-size:12px;font-weight:500">Documentos política pública</td>
+      <td style="font-size:11px;color:var(--text2)">Coordinadores</td>
+      <td><span class="status-badge badge-amarillo" style="font-size:10px">Pendiente</span></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"><div class="gantt-bar" style="left:30%;width:40%;background:#F59E0BDD"></div></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"><div class="gantt-bar" style="left:70%;width:30%;background:#F59E0BDD"></div></div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container"></div></td>
+    </tr></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card" style="margin-top:1.25rem">
+    <div class="card-title"><i class="fas fa-chart-gantt"></i> Progreso por Trimestre</div>
+    <div class="chart-container" style="height:200px">
+      <canvas id="chart-gantt-prog" aria-label="Progreso por trimestre">Progreso por trimestre</canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CALENDARIO ==================== -->
+<section id="tab-calendario" class="tab-content">
+  <div class="page-header">
+    <div class="page-header-left">
+      <h2>Calendario Interactivo</h2>
+      <p>Eventos, reuniones y entregas del plan estratégico</p>
+    </div>
+    <button class="btn btn-primary btn-sm" onclick="openModalEvento()"><i class="fas fa-plus"></i> Nuevo Evento</button>
+  </div>
+  <div class="grid-2" style="align-items:start">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+        <button class="btn btn-outline btn-sm" onclick="navMes(-1)"><i class="fas fa-chevron-left"></i></button>
+        <div style="font-family:&#39;DM Serif Display&#39;,serif;font-size:18px;color:var(--lila-d)" id="cal-titulo">Mayo 2026</div>
+        <button class="btn btn-outline btn-sm" onclick="navMes(1)"><i class="fas fa-chevron-right"></i></button>
+      </div>
+      <div class="cal-grid" id="cal-days-header">
+        <div class="cal-day-header">Dom</div>
+        <div class="cal-day-header">Lun</div>
+        <div class="cal-day-header">Mar</div>
+        <div class="cal-day-header">Mié</div>
+        <div class="cal-day-header">Jue</div>
+        <div class="cal-day-header">Vie</div>
+        <div class="cal-day-header">Sáb</div>
+      </div>
+      <div class="cal-grid" id="cal-grid" style="margin-top:4px"></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="fas fa-calendar-check"></i> Próximos Eventos</div>
+      <div id="eventos-list" class="scrollable" style="max-height:400px"><div style="text-align:center;padding:2rem;color:var(--text2);font-size:13px"><i class="fas fa-calendar-xmark"></i><br>Sin eventos próximos</div></div>
+      <hr class="sep">
+      <div style="display:flex;gap:10px;font-size:12px">
+        <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--lavanda);margin-right:4px"></span>Reunión</span>
+        <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--menta);margin-right:4px"></span>Entrega</span>
+        <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--rosa);margin-right:4px"></span>Hito</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== OKRs ==================== -->
+<section id="tab-okrs" class="tab-content">
+  <div class="page-header">
+    <div class="page-header-left">
+      <h2>OKRs · Objetivos y Resultados Clave</h2>
+      <p>Seguimiento de los 3 objetivos y 15 resultados clave del ciclo anual</p>
+    </div>
+  </div>
+  <div id="okrs-container">
+    <div class="card" style="margin-bottom:1.25rem">
+      <div style="background:linear-gradient(135deg,var(--lila-d),var(--lila));padding:1rem 1.25rem;border-radius:10px;color:white;margin-bottom:1rem">
+        <div style="font-size:12px;opacity:0.8;margin-bottom:2px">Objetivo 1 de 3</div>
+        <div style="font-size:15px;font-weight:500">O1 · Construir un diagnóstico técnico integral del sistema de infraestructura provincial</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:10px;background:var(--lavanda-l);border:1px solid var(--lavanda)">
+            <div style="width:52px;height:52px;border-radius:10px;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border)">
+              <div style="font-size:10px;font-weight:600;color:var(--lila-d)">KR1.1</div>
+              <div style="font-size:16px;font-weight:700;color:#F59E0B">40%</div>
+            </div>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+                <span style="font-size:11px;font-weight:600;color:var(--lila-d);background:white;padding:2px 8px;border-radius:4px;border:1px solid var(--lavanda)">Presupuesto</span>
+                <span style="font-size:11px;color:var(--text2)">Meta: 4 informes</span>
+              </div>
+              <div style="font-size:13px;color:var(--text);margin-bottom:6px">Relevar el Presupuesto Provincial con ≥4 informes sectoriales validados</div>
+              <div class="prog-track" style="height:6px"><div class="prog-fill" style="width:40%;background:#F59E0B"></div></div>
+            </div>
+          </div><div style="display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:10px;background:var(--lavanda-l);border:1px solid var(--lavanda)">
+            <div style="width:52px;height:52px;border-radius:10px;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border)">
+              <div style="font-size:10px;font-weight:600;color:var(--lila-d)">KR1.2</div>
+              <div style="font-size:16px;font-weight:700;color:#F59E0B">42%</div>
+            </div>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+                <span style="font-size:11px;font-weight:600;color:var(--lila-d);background:white;padding:2px 8px;border-radius:4px;border:1px solid var(--lavanda)">Agua</span>
+                <span style="font-size:11px;color:var(--text2)">Meta: 8 informes</span>
+              </div>
+              <div style="font-size:13px;color:var(--text);margin-bottom:6px">Completar relevamiento del 100% de subsistemas de agua con ≥4 informes</div>
+              <div class="prog-track" style="height:6px"><div class="prog-fill" style="width:42%;background:#F59E0B"></div></div>
+            </div>
+          </div><div style="display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:10px;background:var(--lavanda-l);border:1px solid var(--lavanda)">
+            <div style="width:52px;height:52px;border-radius:10px;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border)">
+              <div style="font-size:10px;font-weight:600;color:var(--lila-d)">KR1.3</div>
+              <div style="font-size:16px;font-weight:700;color:#8B5CF6">30%</div>
+            </div>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+                <span style="font-size:11px;font-weight:600;color:var(--lila-d);background:white;padding:2px 8px;border-radius:4px;border:1px solid var(--lavanda)">Gas</span>
+                <span style="font-size:11px;color:var(--text2)">Meta: Q3</span>
+              </div>
+              <div style="font-size:13px;color:var(--text);margin-bottom:6px">Mapa de estado de red de gas aprobado antes del Q3</div>
+              <div class="prog-track" style="height:6px"><div class="prog-fill" style="width:30%;background:#8B5CF6"></div></div>
+            </div>
+          </div><div style="display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:10px;background:var(--lavanda-l);border:1px solid var(--lavanda)">
+            <div style="width:52px;height:52px;border-radius:10px;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border)">
+              <div style="font-size:10px;font-weight:600;color:var(--lila-d)">KR1.4</div>
+              <div style="font-size:16px;font-weight:700;color:#F59E0B">50%</div>
+            </div>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+                <span style="font-size:11px;font-weight:600;color:var(--lila-d);background:white;padding:2px 8px;border-radius:4px;border:1px solid var(--lavanda)">Energía</span>
+                <span style="font-size:11px;color:var(--text2)">Meta: Q3</span>
+              </div>
+              <div style="font-size:13px;color:var(--text);margin-bottom:6px">Diagnóstico de la matriz energética provincial consolidado</div>
+              <div class="prog-track" style="height:6px"><div class="prog-fill" style="width:50%;background:#F59E0B"></div></div>
+            </div>
+          </div><div style="display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:10px;background:var(--lavanda-l);border:1px solid var(--lavanda)">
+            <div style="width:52px;height:52px;border-radius:10px;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border)">
+              <div style="font-size:10px;font-weight:600;color:var(--lila-d)">KR1.5</div>
+              <div style="font-size:16px;font-weight:700;color:#8B5CF6">25%</div>
+            </div>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+                <span style="font-size:11px;font-weight:600;color:var(--lila-d);background:white;padding:2px 8px;border-radius:4px;border:1px solid var(--lavanda)">Telecom</span>
+                <span style="font-size:11px;color:var(--text2)">Meta: 3 propuestas</span>
+              </div>
+              <div style="font-size:13px;color:var(--text);margin-bottom:6px">Informe de cobertura y brechas digitales con 3 propuestas de mejora</div>
+              <div class="prog-track" style="height:6px"><div class="prog-fill" style="width:25%;background:#8B5CF6"></div></div>
+            </div>
+          </div><div style="display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:10px;background:var(--lavanda-l);border:1px solid var(--lavanda)">
+            <div style="width:52px;height:52px;border-radius:10px;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border)">
+              <div style="font-size:10px;font-weight:600;color:var(--lila-d)">KR1.6</div>
+              <div style="font-size:16px;font-weight:700;color:#8B5CF6">35%</div>
+            </div>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+                <span style="font-size:11px;font-weight:600;color:var(--lila-d);background:white;padding:2px 8px;border-radius:4px;border:1px solid var(--lavanda)">Vial</span>
+                <span style="font-size:11px;color:var(--text2)">Meta: Q3</span>
+              </div>
+              <div style="font-size:13px;color:var(--text);margin-bottom:6px">Relevamiento de autopistas, rutas, puentes y concesiones con informe de estado</div>
+              <div class="prog-track" style="height:6px"><div class="prog-fill" style="width:35%;background:#8B5CF6"></div></div>
+            </div>
+          </div><div style="display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:10px;background:var(--lavanda-l);border:1px solid var(--lavanda)">
+            <div style="width:52px;height:52px;border-radius:10px;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border)">
+              <div style="font-size:10px;font-weight:600;color:var(--lila-d)">KR1.7</div>
+              <div style="font-size:16px;font-weight:700;color:#8B5CF6">28%</div>
+            </div>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+                <span style="font-size:11px;font-weight:600;color:var(--lila-d);background:white;padding:2px 8px;border-radius:4px;border:1px solid var(--lavanda)">Transporte</span>
+                <span style="font-size:11px;color:var(--text2)">Meta: Q3</span>
+              </div>
+              <div style="font-size:13px;color:var(--text);margin-bottom:6px">Mapa de transporte terrestre con informe técnico aprobado antes del Q3</div>
+              <div class="prog-track" style="height:6px"><div class="prog-fill" style="width:28%;background:#8B5CF6"></div></div>
+            </div>
+          </div>
+      </div>
+    </div>
+  
+    <div class="card" style="margin-bottom:1.25rem">
+      <div style="background:linear-gradient(135deg,var(--lila-d),var(--lila));padding:1rem 1.25rem;border-radius:10px;color:white;margin-bottom:1rem">
+        <div style="font-size:12px;opacity:0.8;margin-bottom:2px">Objetivo 2 de 3</div>
+        <div style="font-size:15px;font-weight:500">O2 · Producir propuestas de política pública técnicamente sólidas y aplicables</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:10px;background:var(--lavanda-l);border:1px solid var(--lavanda)">
+            <div style="width:52px;height:52px;border-radius:10px;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border)">
+              <div style="font-size:10px;font-weight:600;color:var(--lila-d)">KR2.1</div>
+              <div style="font-size:16px;font-weight:700;color:#8B5CF6">15%</div>
+            </div>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+                <span style="font-size:11px;font-weight:600;color:var(--lila-d);background:white;padding:2px 8px;border-radius:4px;border:1px solid var(--lavanda)">Documentos</span>
+                <span style="font-size:11px;color:var(--text2)">Meta: 6 docs</span>
+              </div>
+              <div style="font-size:13px;color:var(--text);margin-bottom:6px">Elaborar ≥6 documentos de política pública (1 por área) antes del Q4</div>
+              <div class="prog-track" style="height:6px"><div class="prog-fill" style="width:15%;background:#8B5CF6"></div></div>
+            </div>
+          </div><div style="display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:10px;background:var(--lavanda-l);border:1px solid var(--lavanda)">
+            <div style="width:52px;height:52px;border-radius:10px;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border)">
+              <div style="font-size:10px;font-weight:600;color:var(--lila-d)">KR2.2</div>
+              <div style="font-size:16px;font-weight:700;color:#F59E0B">60%</div>
+            </div>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+                <span style="font-size:11px;font-weight:600;color:var(--lila-d);background:white;padding:2px 8px;border-radius:4px;border:1px solid var(--lavanda)">Respuesta DG</span>
+                <span style="font-size:11px;color:var(--text2)">Meta: 12 resp.</span>
+              </div>
+              <div style="font-size:13px;color:var(--text);margin-bottom:6px">Responder ≥12 consultas técnicas urgentes de DG en ≤5 días hábiles</div>
+              <div class="prog-track" style="height:6px"><div class="prog-fill" style="width:60%;background:#F59E0B"></div></div>
+            </div>
+          </div><div style="display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:10px;background:var(--lavanda-l);border:1px solid var(--lavanda)">
+            <div style="width:52px;height:52px;border-radius:10px;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border)">
+              <div style="font-size:10px;font-weight:600;color:var(--lila-d)">KR2.3</div>
+              <div style="font-size:16px;font-weight:700;color:#8B5CF6">20%</div>
+            </div>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+                <span style="font-size:11px;font-weight:600;color:var(--lila-d);background:white;padding:2px 8px;border-radius:4px;border:1px solid var(--lavanda)">Adopción</span>
+                <span style="font-size:11px;color:var(--text2)">Meta: 70%</span>
+              </div>
+              <div style="font-size:13px;color:var(--text);margin-bottom:6px">Alcanzar 70% de incorporación de propuestas al programa de la fundación</div>
+              <div class="prog-track" style="height:6px"><div class="prog-fill" style="width:20%;background:#8B5CF6"></div></div>
+            </div>
+          </div><div style="display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:10px;background:var(--lavanda-l);border:1px solid var(--lavanda)">
+            <div style="width:52px;height:52px;border-radius:10px;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border)">
+              <div style="font-size:10px;font-weight:600;color:var(--lila-d)">KR2.4</div>
+              <div style="font-size:16px;font-weight:700;color:#8B5CF6">10%</div>
+            </div>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+                <span style="font-size:11px;font-weight:600;color:var(--lila-d);background:white;padding:2px 8px;border-radius:4px;border:1px solid var(--lavanda)">Regulación</span>
+                <span style="font-size:11px;color:var(--text2)">Meta: 3 props.</span>
+              </div>
+              <div style="font-size:13px;color:var(--text);margin-bottom:6px">Desarrollar ≥3 propuestas de reforma regulatoria (ERSEP/ENRE/ENRGE)</div>
+              <div class="prog-track" style="height:6px"><div class="prog-fill" style="width:10%;background:#8B5CF6"></div></div>
+            </div>
+          </div><div style="display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:10px;background:var(--lavanda-l);border:1px solid var(--lavanda)">
+            <div style="width:52px;height:52px;border-radius:10px;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border)">
+              <div style="font-size:10px;font-weight:600;color:var(--lila-d)">KR2.5</div>
+              <div style="font-size:16px;font-weight:700;color:#8B5CF6">5%</div>
+            </div>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+                <span style="font-size:11px;font-weight:600;color:var(--lila-d);background:white;padding:2px 8px;border-radius:4px;border:1px solid var(--lavanda)">Plataforma</span>
+                <span style="font-size:11px;color:var(--text2)">Meta: Mes 12</span>
+              </div>
+              <div style="font-size:13px;color:var(--text);margin-bottom:6px">Consolidar plataforma de gobierno provincial al mes 12</div>
+              <div class="prog-track" style="height:6px"><div class="prog-fill" style="width:5%;background:#8B5CF6"></div></div>
+            </div>
+          </div>
+      </div>
+    </div>
+  
+    <div class="card" style="margin-bottom:1.25rem">
+      <div style="background:linear-gradient(135deg,var(--lila-d),var(--lila));padding:1rem 1.25rem;border-radius:10px;color:white;margin-bottom:1rem">
+        <div style="font-size:12px;opacity:0.8;margin-bottom:2px">Objetivo 3 de 3</div>
+        <div style="font-size:15px;font-weight:500">O3 · Fortalecer la capacidad operativa y articular equipos técnicos especializados</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:10px;background:var(--lavanda-l);border:1px solid var(--lavanda)">
+            <div style="width:52px;height:52px;border-radius:10px;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border)">
+              <div style="font-size:10px;font-weight:600;color:var(--lila-d)">KR3.1</div>
+              <div style="font-size:16px;font-weight:700;color:#F59E0B">70%</div>
+            </div>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+                <span style="font-size:11px;font-weight:600;color:var(--lila-d);background:white;padding:2px 8px;border-radius:4px;border:1px solid var(--lavanda)">Operativa</span>
+                <span style="font-size:11px;color:var(--text2)">Meta: Q2</span>
+              </div>
+              <div style="font-size:13px;color:var(--text);margin-bottom:6px">Los 6 equipos con plan trimestral activo, tablero y reunión mensual (80% asistencia)</div>
+              <div class="prog-track" style="height:6px"><div class="prog-fill" style="width:70%;background:#F59E0B"></div></div>
+            </div>
+          </div><div style="display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:10px;background:var(--lavanda-l);border:1px solid var(--lavanda)">
+            <div style="width:52px;height:52px;border-radius:10px;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border)">
+              <div style="font-size:10px;font-weight:600;color:var(--lila-d)">KR3.2</div>
+              <div style="font-size:16px;font-weight:700;color:#F59E0B">55%</div>
+            </div>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+                <span style="font-size:11px;font-weight:600;color:var(--lila-d);background:white;padding:2px 8px;border-radius:4px;border:1px solid var(--lavanda)">Talento</span>
+                <span style="font-size:11px;color:var(--text2)">Meta: 12 prof.</span>
+              </div>
+              <div style="font-size:13px;color:var(--text);margin-bottom:6px">Incorporar ≥2 profesionales externos por equipo antes del Q2</div>
+              <div class="prog-track" style="height:6px"><div class="prog-fill" style="width:55%;background:#F59E0B"></div></div>
+            </div>
+          </div><div style="display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:10px;background:var(--lavanda-l);border:1px solid var(--lavanda)">
+            <div style="width:52px;height:52px;border-radius:10px;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border)">
+              <div style="font-size:10px;font-weight:600;color:var(--lila-d)">KR3.3</div>
+              <div style="font-size:16px;font-weight:700;color:#F59E0B">75%</div>
+            </div>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+                <span style="font-size:11px;font-weight:600;color:var(--lila-d);background:white;padding:2px 8px;border-radius:4px;border:1px solid var(--lavanda)">Contención</span>
+                <span style="font-size:11px;color:var(--text2)">Meta: &gt;75%</span>
+              </div>
+              <div style="font-size:13px;color:var(--text);margin-bottom:6px">Índice de satisfacción y pertenencia interna superior al 75%</div>
+              <div class="prog-track" style="height:6px"><div class="prog-fill" style="width:75%;background:#F59E0B"></div></div>
+            </div>
+          </div><div style="display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:10px;background:var(--lavanda-l);border:1px solid var(--lavanda)">
+            <div style="width:52px;height:52px;border-radius:10px;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border)">
+              <div style="font-size:10px;font-weight:600;color:var(--lila-d)">KR3.4</div>
+              <div style="font-size:16px;font-weight:700;color:#F59E0B">60%</div>
+            </div>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+                <span style="font-size:11px;font-weight:600;color:var(--lila-d);background:white;padding:2px 8px;border-radius:4px;border:1px solid var(--lavanda)">Especialistas</span>
+                <span style="font-size:11px;color:var(--text2)">Meta: Q3</span>
+              </div>
+              <div style="font-size:13px;color:var(--text);margin-bottom:6px">Completar incorporación de asesores especialistas en las 6 áreas antes del Q3</div>
+              <div class="prog-track" style="height:6px"><div class="prog-fill" style="width:60%;background:#F59E0B"></div></div>
+            </div>
+          </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== EQUIPO ==================== -->
+<section id="tab-equipo" class="tab-content">
+  <div class="page-header">
+    <div class="page-header-left">
+      <h2>Estructura del Equipo</h2>
+      <p>Coordinadores y asesores especializados de la comisión técnica</p>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:1.25rem">
+    <div class="card-title"><i class="fas fa-sitemap"></i> Coordinación General</div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap">
+      <div style="text-align:center;flex:1;min-width:140px;padding:1rem;background:var(--lavanda-l);border-radius:12px;border:1px solid var(--lavanda)">
+        <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--lila-d),var(--lila));display:flex;align-items:center;justify-content:center;font-size:20px;color:white;margin:0 auto 8px">FN</div>
+        <div style="font-weight:600;font-size:14px">Federico Novaira</div>
+        <div style="font-size:11px;color:var(--lila-d);font-weight:500;margin-top:2px">Coordinador de Comisión</div>
+      </div>
+      <div style="text-align:center;flex:1;min-width:140px;padding:1rem;background:var(--rosa-l);border-radius:12px;border:1px solid var(--rosa)">
+        <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#9D174D,#EC4899);display:flex;align-items:center;justify-content:center;font-size:20px;color:white;margin:0 auto 8px">JS</div>
+        <div style="font-weight:600;font-size:14px">Jorge Silvestre</div>
+        <div style="font-size:11px;color:#9D174D;font-weight:500;margin-top:2px">Coordinador General</div>
+      </div>
+      <div style="text-align:center;flex:1;min-width:140px;padding:1rem;background:var(--menta-l);border-radius:12px;border:1px solid var(--menta)">
+        <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#065F46,#10B981);display:flex;align-items:center;justify-content:center;font-size:20px;color:white;margin:0 auto 8px">LL</div>
+        <div style="font-weight:600;font-size:14px">Lourdes Lovrandi</div>
+        <div style="font-size:11px;color:#065F46;font-weight:500;margin-top:2px">Coordinadora General</div>
+      </div>
+      <div style="text-align:center;flex:1;min-width:140px;padding:1rem;background:var(--duraz-l);border-radius:12px;border:1px solid var(--duraz)">
+        <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#92400E,#F59E0B);display:flex;align-items:center;justify-content:center;font-size:20px;color:white;margin:0 auto 8px">MC</div>
+        <div style="font-weight:600;font-size:14px">Mauricio Cuello</div>
+        <div style="font-size:11px;color:#92400E;font-weight:500;margin-top:2px">Coordinador General</div>
+      </div>
+    </div>
+  </div>
+  <div class="grid-auto" id="equipo-areas-grid">
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border)">
+        <div style="width:36px;height:36px;border-radius:9px;background:#EDE9FE;color:#8B5CF6;display:flex;align-items:center;justify-content:center;font-size:16px"><i class="fas fa-road"></i></div>
+        <div style="font-size:14px;font-weight:600;color:#8B5CF6">Área Vial</div>
+      </div>
+      
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#8B5CF622;color:#8B5CF6;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">E</div>
+          <span style="color:var(--text)">Experto en Vialidad / Concesiones</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#8B5CF622;color:#8B5CF6;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">E</div>
+          <span style="color:var(--text)">Especialista en Puentes y Estructuras</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#8B5CF622;color:#8B5CF6;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">A</div>
+          <span style="color:var(--text)">Asesor Tarifas de Peajes</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#8B5CF622;color:#8B5CF6;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">E</div>
+          <span style="color:var(--text)">Experto Organismos de Control</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#8B5CF622;color:#8B5CF6;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">E</div>
+          <span style="color:var(--text)">Especialista en Caminos Rurales</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#8B5CF622;color:#8B5CF6;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">A</div>
+          <span style="color:var(--text)">Asesor Cómputo y Presupuesto</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border)">
+        <div style="width:36px;height:36px;border-radius:9px;background:#EFF6FF;color:#3B82F6;display:flex;align-items:center;justify-content:center;font-size:16px"><i class="fas fa-droplet"></i></div>
+        <div style="font-size:14px;font-weight:600;color:#3B82F6">Área Hídrica</div>
+      </div>
+      
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#3B82F622;color:#3B82F6;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">E</div>
+          <span style="color:var(--text)">Especialista en Diques y Embalses</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#3B82F622;color:#3B82F6;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">E</div>
+          <span style="color:var(--text)">Experto en Redes de Distribución</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#3B82F622;color:#3B82F6;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">A</div>
+          <span style="color:var(--text)">Asesor Aguas Cordobesas / ERSEP</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#3B82F622;color:#3B82F6;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">E</div>
+          <span style="color:var(--text)">Especialista en Cooperativas</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#3B82F622;color:#3B82F6;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">E</div>
+          <span style="color:var(--text)">Experto en Saneamiento</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#3B82F622;color:#3B82F6;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">A</div>
+          <span style="color:var(--text)">Asesor Cómputo y Presupuesto</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border)">
+        <div style="width:36px;height:36px;border-radius:9px;background:#FFFBEB;color:#F59E0B;display:flex;align-items:center;justify-content:center;font-size:16px"><i class="fas fa-bolt"></i></div>
+        <div style="font-size:14px;font-weight:600;color:#F59E0B">Área Energía Eléctrica</div>
+      </div>
+      
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#F59E0B22;color:#F59E0B;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">E</div>
+          <span style="color:var(--text)">Especialista EPEC</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#F59E0B22;color:#F59E0B;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">E</div>
+          <span style="color:var(--text)">Experto en Energías Renovables</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#F59E0B22;color:#F59E0B;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">A</div>
+          <span style="color:var(--text)">Asesor Energía Solar / Eólica</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#F59E0B22;color:#F59E0B;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">E</div>
+          <span style="color:var(--text)">Especialista en Medidores Inteligentes</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#F59E0B22;color:#F59E0B;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">A</div>
+          <span style="color:var(--text)">Asesor Tarifas y Regulación ENRE</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#F59E0B22;color:#F59E0B;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">A</div>
+          <span style="color:var(--text)">Asesor Cómputo y Presupuesto</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border)">
+        <div style="width:36px;height:36px;border-radius:9px;background:#FEF2F2;color:#EF4444;display:flex;align-items:center;justify-content:center;font-size:16px"><i class="fas fa-fire-flame-curved"></i></div>
+        <div style="font-size:14px;font-weight:600;color:#EF4444">Área Gas</div>
+      </div>
+      
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#EF444422;color:#EF4444;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">E</div>
+          <span style="color:var(--text)">Especialista en Generación Gas</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#EF444422;color:#EF4444;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">E</div>
+          <span style="color:var(--text)">Experto Transporte Gas</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#EF444422;color:#EF4444;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">A</div>
+          <span style="color:var(--text)">Asesor Gas Domiciliario</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#EF444422;color:#EF4444;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">E</div>
+          <span style="color:var(--text)">Especialista en Biogás</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#EF444422;color:#EF4444;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">A</div>
+          <span style="color:var(--text)">Asesor Tarifas y ENRGE</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#EF444422;color:#EF4444;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">A</div>
+          <span style="color:var(--text)">Asesor Cómputo y Presupuesto</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border)">
+        <div style="width:36px;height:36px;border-radius:9px;background:#ECFDF5;color:#10B981;display:flex;align-items:center;justify-content:center;font-size:16px"><i class="fas fa-satellite-dish"></i></div>
+        <div style="font-size:14px;font-weight:600;color:#10B981">Área Telecomunicaciones</div>
+      </div>
+      
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#10B98122;color:#10B981;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">E</div>
+          <span style="color:var(--text)">Especialista en Fibra Óptica</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#10B98122;color:#10B981;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">E</div>
+          <span style="color:var(--text)">Experto en Antenas / Cobertura</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#10B98122;color:#10B981;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">A</div>
+          <span style="color:var(--text)">Asesor Brechas Digitales</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#10B98122;color:#10B981;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">E</div>
+          <span style="color:var(--text)">Especialista en Redes Troncales</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#10B98122;color:#10B981;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">A</div>
+          <span style="color:var(--text)">Asesor Regulatorio Telecom</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#10B98122;color:#10B981;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">A</div>
+          <span style="color:var(--text)">Asesor Cómputo y Presupuesto</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border)">
+        <div style="width:36px;height:36px;border-radius:9px;background:#FDF2F8;color:#EC4899;display:flex;align-items:center;justify-content:center;font-size:16px"><i class="fas fa-bus"></i></div>
+        <div style="font-size:14px;font-weight:600;color:#EC4899">Área Transporte Terrestre</div>
+      </div>
+      
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#EC489922;color:#EC4899;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">E</div>
+          <span style="color:var(--text)">Especialista Transporte de Carga</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#EC489922;color:#EC4899;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">E</div>
+          <span style="color:var(--text)">Experto Transporte de Pasajeros</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#EC489922;color:#EC4899;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">A</div>
+          <span style="color:var(--text)">Asesor de Tarifas</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#EC489922;color:#EC4899;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">E</div>
+          <span style="color:var(--text)">Especialista en Concesiones</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#EC489922;color:#EC4899;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">A</div>
+          <span style="color:var(--text)">Asesor Regulatorio ERSEP</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:#EC489922;color:#EC4899;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">A</div>
+          <span style="color:var(--text)">Asesor Cómputo y Presupuesto</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>
+    </div></div>
+</section>
+
+<!-- ==================== REPORTES PDF ==================== -->
+<section id="tab-reportes" class="tab-content">
+  <div class="page-header">
+    <div class="page-header-left">
+      <h2>Generador de Reportes PDF</h2>
+      <p>Exportá informes institucionales con filtros personalizados</p>
+    </div>
+  </div>
+  <div class="grid-2" style="align-items:start">
+    <div class="card">
+      <div class="card-title"><i class="fas fa-sliders"></i> Configurar Reporte</div>
+      <div class="form-group">
+        <label class="form-label">Tipo de Reporte</label>
+        <select class="form-control" id="rep-tipo">
+          <option value="general">Reporte General del Plan</option>
+          <option value="area">Reporte por Área</option>
+          <option value="okrs">Reporte de OKRs</option>
+          <option value="ejecutivo">Resumen Ejecutivo</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Área (si aplica)</label>
+        <select class="form-control" id="rep-area">
+          <option value="todas">Todas las áreas</option>
+          <option value="vial">Área Vial</option>
+          <option value="hidrica">Área Hídrica</option>
+          <option value="energia">Área Energía Eléctrica</option>
+          <option value="gas">Área Gas</option>
+          <option value="telecom">Área Telecomunicaciones</option>
+          <option value="transporte">Área Transporte</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Período</label>
+        <select class="form-control" id="rep-periodo">
+          <option value="q1">Q1 · Ene–Mar</option>
+          <option value="q2">Q2 · Abr–Jun</option>
+          <option value="q3">Q3 · Jul–Sep</option>
+          <option value="q4">Q4 · Oct–Dic</option>
+          <option value="anual">Anual completo</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Secciones a incluir</label>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;font-size:13px">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="inc-kpi" checked=""> KPIs y métricas globales</label>
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="inc-gantt" checked=""> Cronograma Gantt</label>
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="inc-okrs" checked=""> Estado de OKRs</label>
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="inc-avances" checked=""> Avances registrados</label>
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="inc-equipo"> Estructura del equipo</label>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="generarPDF()" style="width:100%"><i class="fas fa-file-pdf"></i> Generar y Descargar PDF</button>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="fas fa-eye"></i> Vista Previa del Reporte</div>
+      <div id="pdf-preview" style="font-size:12px;min-height:400px">
+        <div style="background:linear-gradient(135deg,#6D28D9,#8B5CF6);padding:1.5rem;border-radius:8px;color:white;margin-bottom:1rem">
+          <div style="font-size:10px;opacity:0.7;margin-bottom:4px">COMISIÓN TÉCNICA DE INFRAESTRUCTURA</div>
+          <div style="font-family:&#39;DM Serif Display&#39;,serif;font-size:20px">Plan Estratégico</div>
+          <div style="font-size:11px;opacity:0.8;margin-top:4px">Fundación La Libertad Avanza · Córdoba · <span id="rep-fecha">27/5/2026</span></div>
+        </div>
+        <div id="rep-preview-body">
+          <p style="color:var(--text2);text-align:center;padding:2rem">Configurá las opciones y generá el reporte para ver la vista previa</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- MODAL EVENTO -->
+<div class="modal-overlay" id="modal-evento">
+  <div class="modal">
+    <div class="modal-title"><i class="fas fa-calendar-plus" style="color:var(--lila);margin-right:8px"></i>Nuevo Evento</div>
+    <div class="form-group">
+      <label class="form-label">Título del evento</label>
+      <input type="text" class="form-control" id="ev-titulo" placeholder="Ej: Reunión mensual de coordinación">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Fecha</label>
+      <input type="date" class="form-control" id="ev-fecha">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Tipo</label>
+      <select class="form-control" id="ev-tipo">
+        <option value="reunion">🤝 Reunión</option>
+        <option value="entrega">📄 Entrega</option>
+        <option value="hito">🏆 Hito</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Área relacionada</label>
+      <select class="form-control" id="ev-area">
+        <option value="general">General / Coordinación</option>
+        <option value="vial">Área Vial</option>
+        <option value="hidrica">Área Hídrica</option>
+        <option value="energia">Área Energía Eléctrica</option>
+        <option value="gas">Área Gas</option>
+        <option value="telecom">Área Telecomunicaciones</option>
+        <option value="transporte">Área Transporte</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Descripción (opcional)</label>
+      <textarea class="form-control" id="ev-desc" rows="2" placeholder="Detalles del evento..."></textarea>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn btn-outline" onclick="closeModal(&#39;modal-evento&#39;)">Cancelar</button>
+      <button class="btn btn-primary" onclick="guardarEvento()"><i class="fas fa-save"></i> Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// DATOS ESTÁTICOS
+// ============================================================
+const AREAS = [
+  { id:'vial', nombre:'Área Vial', icono:'fas fa-road', color:'#8B5CF6', bg:'#EDE9FE',
+    coord:'Coord. Asignado', progDefault:35,
+    descripcion:'Autopistas, rutas provinciales, puentes, caminos rurales, concesiones y peajes',
+    okrs:['KR1.6 — Relevamiento vial completo','KR2.1 — Documento política pública vial']
+  },
+  { id:'hidrica', nombre:'Área Hídrica', icono:'fas fa-droplet', color:'#3B82F6', bg:'#EFF6FF',
+    coord:'Coord. Asignado', progDefault:42,
+    descripcion:'Diques, ríos, cursos menores, Aguas Cordobesas, cooperativas y ERSEP',
+    okrs:['KR1.2 — Relevamiento 100% subsistemas','KR2.1 — Documento política hídrica']
+  },
+  { id:'energia', nombre:'Área Energía Eléctrica', icono:'fas fa-bolt', color:'#F59E0B', bg:'#FFFBEB',
+    coord:'Coord. Asignado', progDefault:50,
+    descripcion:'EPEC, cooperativas, ENRE, ENRGE, ERSEP, CAMESA. Solar, eólica, biogás',
+    okrs:['KR1.4 — Diagnóstico matriz energética','KR2.4 — Reforma regulatoria']
+  },
+  { id:'gas', nombre:'Área Gas', icono:'fas fa-fire-flame-curved', color:'#EF4444', bg:'#FEF2F2',
+    coord:'Coord. Asignado', progDefault:30,
+    descripcion:'Red de gas, biogás, Ecogas, Energas, ENRGE. Cobertura y tarifas',
+    okrs:['KR1.3 — Mapa de estado de la red','KR2.4 — Propuesta regulatoria']
+  },
+  { id:'telecom', nombre:'Área Telecomunicaciones', icono:'fas fa-satellite-dish', color:'#10B981', bg:'#ECFDF5',
+    coord:'Coord. Asignado', progDefault:25,
+    descripcion:'Fibra óptica, antenas, EPEC Telecom, corredores Ecogas Norte. Brechas digitales',
+    okrs:['KR1.5 — Informe cobertura y redundancia','KR2.1 — Propuestas de mejora']
+  },
+  { id:'transporte', nombre:'Área Transporte Terrestre', icono:'fas fa-bus', color:'#EC4899', bg:'#FDF2F8',
+    coord:'Coord. Asignado', progDefault:28,
+    descripcion:'Transporte de carga y pasajeros, concesiones, tarifas y marcos regulatorios',
+    okrs:['KR1.7 — Mapa transporte carga/pasajeros','KR2.1 — Informe técnico aprobado']
+  }
+];
+
+const OKRS_DATA = [
+  {
+    objetivo: 'O1 · Construir un diagnóstico técnico integral del sistema de infraestructura provincial',
+    krs: [
+      {id:'KR1.1',area:'Presupuesto',desc:'Relevar el Presupuesto Provincial con ≥4 informes sectoriales validados',target:'4 informes',pct:40},
+      {id:'KR1.2',area:'Agua',desc:'Completar relevamiento del 100% de subsistemas de agua con ≥4 informes',target:'8 informes',pct:42},
+      {id:'KR1.3',area:'Gas',desc:'Mapa de estado de red de gas aprobado antes del Q3',target:'Q3',pct:30},
+      {id:'KR1.4',area:'Energía',desc:'Diagnóstico de la matriz energética provincial consolidado',target:'Q3',pct:50},
+      {id:'KR1.5',area:'Telecom',desc:'Informe de cobertura y brechas digitales con 3 propuestas de mejora',target:'3 propuestas',pct:25},
+      {id:'KR1.6',area:'Vial',desc:'Relevamiento de autopistas, rutas, puentes y concesiones con informe de estado',target:'Q3',pct:35},
+      {id:'KR1.7',area:'Transporte',desc:'Mapa de transporte terrestre con informe técnico aprobado antes del Q3',target:'Q3',pct:28},
+    ]
+  },
+  {
+    objetivo: 'O2 · Producir propuestas de política pública técnicamente sólidas y aplicables',
+    krs: [
+      {id:'KR2.1',area:'Documentos',desc:'Elaborar ≥6 documentos de política pública (1 por área) antes del Q4',target:'6 docs',pct:15},
+      {id:'KR2.2',area:'Respuesta DG',desc:'Responder ≥12 consultas técnicas urgentes de DG en ≤5 días hábiles',target:'12 resp.',pct:60},
+      {id:'KR2.3',area:'Adopción',desc:'Alcanzar 70% de incorporación de propuestas al programa de la fundación',target:'70%',pct:20},
+      {id:'KR2.4',area:'Regulación',desc:'Desarrollar ≥3 propuestas de reforma regulatoria (ERSEP/ENRE/ENRGE)',target:'3 props.',pct:10},
+      {id:'KR2.5',area:'Plataforma',desc:'Consolidar plataforma de gobierno provincial al mes 12',target:'Mes 12',pct:5},
+    ]
+  },
+  {
+    objetivo: 'O3 · Fortalecer la capacidad operativa y articular equipos técnicos especializados',
+    krs: [
+      {id:'KR3.1',area:'Operativa',desc:'Los 6 equipos con plan trimestral activo, tablero y reunión mensual (80% asistencia)',target:'Q2',pct:70},
+      {id:'KR3.2',area:'Talento',desc:'Incorporar ≥2 profesionales externos por equipo antes del Q2',target:'12 prof.',pct:55},
+      {id:'KR3.3',area:'Contención',desc:'Índice de satisfacción y pertenencia interna superior al 75%',target:'>75%',pct:75},
+      {id:'KR3.4',area:'Especialistas',desc:'Completar incorporación de asesores especialistas en las 6 áreas antes del Q3',target:'Q3',pct:60},
+    ]
+  }
+];
+
+const GANTT_TASKS = [
+  {area:'Vial', tarea:'Relevamiento inicial', resp:'Coord. Vial', estado:'verde', q1s:0,q1e:50,q2s:0,q2e:0,q3s:0,q3e:0,q4s:0,q4e:0},
+  {area:'Vial', tarea:'Informe de estado vial', resp:'Coord. Vial', estado:'amarillo', q1s:0,q1e:0,q2s:10,q2e:80,q3s:0,q3e:0,q4s:0,q4e:0},
+  {area:'Hídrica', tarea:'Relevamiento subsistemas', resp:'Coord. Hídrica', estado:'verde', q1s:0,q1e:60,q2s:0,q2e:0,q3s:0,q3e:0,q4s:0,q4e:0},
+  {area:'Hídrica', tarea:'Informes sectoriales', resp:'Coord. Hídrica', estado:'verde', q1s:0,q1e:0,q2s:5,q2e:75,q3s:0,q3e:0,q4s:0,q4e:0},
+  {area:'Energía', tarea:'Diagnóstico matriz energética', resp:'Coord. Energía', estado:'verde', q1s:5,q1e:70,q2s:0,q2e:0,q3s:0,q3e:0,q4s:0,q4e:0},
+  {area:'Energía', tarea:'Propuesta regulatoria EPEC', resp:'Coord. Energía', estado:'amarillo', q1s:0,q1e:0,q2s:20,q2e:90,q3s:0,q3e:0,q4s:0,q4e:0},
+  {area:'Gas', tarea:'Mapa estado red de gas', resp:'Coord. Gas', estado:'amarillo', q1s:0,q1e:30,q2s:0,q2e:0,q3s:0,q3e:0,q4s:0,q4e:0},
+  {area:'Gas', tarea:'Informe Ecogas/Energas', resp:'Coord. Gas', estado:'amarillo', q1s:0,q1e:0,q2s:0,q2e:50,q3s:0,q3e:0,q4s:0,q4e:0},
+  {area:'Telecom', tarea:'Relevamiento redes troncales', resp:'Coord. Telecom', estado:'amarillo', q1s:0,q1e:25,q2s:0,q2e:0,q3s:0,q3e:0,q4s:0,q4e:0},
+  {area:'Transporte', tarea:'Mapa transporte carga/pasajeros', resp:'Coord. Transporte', estado:'amarillo', q1s:0,q1e:20,q2s:0,q2e:0,q3s:0,q3e:0,q4s:0,q4e:0},
+  {area:'Gral.', tarea:'Plataforma de gobierno', resp:'Federico Novaira', estado:'amarillo', q1s:0,q1e:0,q2s:0,q2e:0,q3s:10,q3e:60,q4s:60,q4e:100},
+  {area:'Gral.', tarea:'Documentos política pública', resp:'Coordinadores', estado:'amarillo', q1s:0,q1e:0,q2s:30,q2e:70,q3s:70,q3e:100,q4s:0,q4e:0},
+];
+
+const EQUIPO_AREAS = [
+  {id:'vial', nombre:'Área Vial', icono:'fas fa-road', color:'#8B5CF6', bg:'#EDE9FE',
+    asesores:['Experto en Vialidad / Concesiones','Especialista en Puentes y Estructuras','Asesor Tarifas de Peajes','Experto Organismos de Control','Especialista en Caminos Rurales','Asesor Cómputo y Presupuesto']},
+  {id:'hidrica', nombre:'Área Hídrica', icono:'fas fa-droplet', color:'#3B82F6', bg:'#EFF6FF',
+    asesores:['Especialista en Diques y Embalses','Experto en Redes de Distribución','Asesor Aguas Cordobesas / ERSEP','Especialista en Cooperativas','Experto en Saneamiento','Asesor Cómputo y Presupuesto']},
+  {id:'energia', nombre:'Área Energía Eléctrica', icono:'fas fa-bolt', color:'#F59E0B', bg:'#FFFBEB',
+    asesores:['Especialista EPEC','Experto en Energías Renovables','Asesor Energía Solar / Eólica','Especialista en Medidores Inteligentes','Asesor Tarifas y Regulación ENRE','Asesor Cómputo y Presupuesto']},
+  {id:'gas', nombre:'Área Gas', icono:'fas fa-fire-flame-curved', color:'#EF4444', bg:'#FEF2F2',
+    asesores:['Especialista en Generación Gas','Experto Transporte Gas','Asesor Gas Domiciliario','Especialista en Biogás','Asesor Tarifas y ENRGE','Asesor Cómputo y Presupuesto']},
+  {id:'telecom', nombre:'Área Telecomunicaciones', icono:'fas fa-satellite-dish', color:'#10B981', bg:'#ECFDF5',
+    asesores:['Especialista en Fibra Óptica','Experto en Antenas / Cobertura','Asesor Brechas Digitales','Especialista en Redes Troncales','Asesor Regulatorio Telecom','Asesor Cómputo y Presupuesto']},
+  {id:'transporte', nombre:'Área Transporte Terrestre', icono:'fas fa-bus', color:'#EC4899', bg:'#FDF2F8',
+    asesores:['Especialista Transporte de Carga','Experto Transporte de Pasajeros','Asesor de Tarifas','Especialista en Concesiones','Asesor Regulatorio ERSEP','Asesor Cómputo y Presupuesto']},
+];
+
+// ============================================================
+// ESTADO GLOBAL
+// ============================================================
+let avances = [];
+let eventos = [];
+let areaProgress = {};
+let calMes = new Date().getMonth();
+let calAnio = new Date().getFullYear();
+let chartAreas = null, chartOkrs = null, chartTrend = null, chartGantt = null;
+
+// ============================================================
+// TABS
+// ============================================================
+function showTab(id) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  if(id==='dashboard') setTimeout(renderCharts,100);
+  if(id==='gantt') setTimeout(renderGanttChart,100);
+  if(id==='calendario') renderCalendario();
+  if(id==='okrs') renderOKRs();
+  if(id==='areas') renderAreas();
+  if(id==='equipo') renderEquipo();
+}
+
+// ============================================================
+// FIREBASE
+// ============================================================
+function waitDB(fn) {
+  if(window._dbReady) fn();
+  else document.addEventListener('dbready', fn, {once:true});
+}
+
+function loadAvances() {
+  waitDB(()=>{
+    const r = window._ref(window._db,'plan_estrategico_lla/avances');
+    window._onValue(r, snap=>{
+      avances = [];
+      if(snap.val()) {
+        Object.entries(snap.val()).forEach(([k,v])=>avances.push({...v,_key:k}));
+        avances.sort((a,b)=>b.ts-a.ts);
+      }
+      calcProgress();
+      renderFeed('feed-dashboard', avances.slice(0,8));
+      renderFeed('feed-registrar', avances.slice(0,20));
+      updateKPIs();
+      if(document.getElementById('tab-dashboard').classList.contains('active')) renderCharts();
+    });
+  });
+}
+
+function loadEventos() {
+  waitDB(()=>{
+    const r = window._ref(window._db,'plan_estrategico_lla/eventos');
+    window._onValue(r, snap=>{
+      eventos = [];
+      if(snap.val()) Object.entries(snap.val()).forEach(([k,v])=>eventos.push({...v,_key:k}));
+      eventos.sort((a,b)=>a.fecha.localeCompare(b.fecha));
+      if(document.getElementById('tab-calendario').classList.contains('active')) renderCalendario();
+      renderEventosList();
+    });
+  });
+}
+
+function guardarAvance() {
+  const area = document.getElementById('reg-area').value;
+  const autor = document.getElementById('reg-autor').value.trim();
+  const tipo = document.getElementById('reg-tipo').value;
+  const okr = document.getElementById('reg-okr').value;
+  const pct = parseInt(document.getElementById('reg-pct').value);
+  const desc = document.getElementById('reg-desc').value.trim();
+  if(!area||!autor||!desc) { showToast('Completá área, autor y descripción'); return; }
+  const data = { area, autor, tipo, okr, pct, desc, ts: Date.now(), fecha: new Date().toLocaleDateString('es-AR') };
+  waitDB(()=>{
+    const r = window._push(window._ref(window._db,'plan_estrategico_lla/avances'));
+    window._set(r, data).then(()=>{ showToast('✓ Avance guardado correctamente'); limpiarForm(); }).catch(()=>showToast('Error al guardar'));
+  });
+}
+
+function guardarEvento() {
+  const titulo = document.getElementById('ev-titulo').value.trim();
+  const fecha = document.getElementById('ev-fecha').value;
+  const tipo = document.getElementById('ev-tipo').value;
+  const area = document.getElementById('ev-area').value;
+  const desc = document.getElementById('ev-desc').value.trim();
+  if(!titulo||!fecha) { showToast('Completá título y fecha'); return; }
+  const data = {titulo,fecha,tipo,area,desc,ts:Date.now()};
+  waitDB(()=>{
+    const r = window._push(window._ref(window._db,'plan_estrategico_lla/eventos'));
+    window._set(r,data).then(()=>{ showToast('✓ Evento guardado'); closeModal('modal-evento'); }).catch(()=>showToast('Error'));
+  });
+}
+
+function limpiarForm() {
+  ['reg-area','reg-autor','reg-tipo','reg-okr','reg-desc'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+  document.getElementById('reg-pct').value=0;
+  document.getElementById('pct-display').textContent='0%';
+}
+
+// ============================================================
+// CALCULAR PROGRESO
+// ============================================================
+function calcProgress() {
+  AREAS.forEach(a=>{ areaProgress[a.id] = a.progDefault; });
+  avances.forEach(av=>{
+    if(av.area && av.pct) {
+      areaProgress[av.area] = Math.min(100, Math.max(areaProgress[av.area]||0, av.pct));
+    }
+  });
+}
+
+function updateKPIs() {
+  const vals = Object.values(areaProgress);
+  const global = vals.length ? Math.round(vals.reduce((a,b)=>a+b,0)/vals.length) : 0;
+  document.getElementById('kpi-avance').textContent = global+'%';
+  document.getElementById('kpi-avance-bar').style.width = global+'%';
+  const enCurso = OKRS_DATA.flatMap(o=>o.krs).filter(k=>k.pct>0&&k.pct<100).length;
+  document.getElementById('kpi-okrs').textContent = enCurso;
+  document.getElementById('kpi-updates').textContent = avances.length;
+}
+
+// ============================================================
+// RENDER ÁREAS
+// ============================================================
+function renderAreas() {
+  const grid = document.getElementById('areas-grid');
+  grid.innerHTML = AREAS.map(a=>{
+    const pct = areaProgress[a.id]||a.progDefault;
+    const statusColor = pct>=70?'badge-verde':pct>=40?'badge-amarillo':'badge-rojo';
+    const statusLabel = pct>=70?'En buen ritmo':pct>=40?'En desarrollo':'Requiere atención';
+    return `
+    <div class="area-card">
+      <div class="area-header" style="background:${a.bg};border-bottom:1px solid ${a.color}22">
+        <div class="area-icon" style="background:${a.color}22;color:${a.color}"><i class="${a.icono}"></i></div>
+        <div>
+          <div class="area-name" style="color:${a.color}">${a.nombre}</div>
+          <div class="area-coord"><i class="fas fa-user" style="font-size:10px"></i> ${a.coord}</div>
+        </div>
+        <div style="margin-left:auto"><span class="status-badge ${statusColor}">${statusLabel}</span></div>
+      </div>
+      <div class="area-body">
+        <div style="font-size:12px;color:var(--text2);margin-top:8px">${a.descripcion}</div>
+        <div class="progress-bar-wrap">
+          <div class="prog-label"><span style="font-size:12px;font-weight:500">Avance general</span><span style="font-weight:600;color:${a.color}">${pct}%</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:${pct}%;background:linear-gradient(90deg,${a.color}88,${a.color})"></div></div>
+        </div>
+        <div class="area-okrs">${a.okrs.map(o=>`<div class="okr-item"><strong>${o.split('—')[0]}</strong>—${o.split('—')[1]||''}</div>`).join('')}</div>
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button class="btn btn-outline btn-sm" onclick="showTab('registrar')"><i class="fas fa-plus"></i> Cargar avance</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ============================================================
+// RENDER FEED
+// ============================================================
+const AREA_COLORS = {vial:'#8B5CF6',hidrica:'#3B82F6',energia:'#F59E0B',gas:'#EF4444',telecom:'#10B981',transporte:'#EC4899'};
+const TIPO_ICONS = {avance:'fa-chart-line',informe:'fa-file-alt',reunion:'fa-handshake',alerta:'fa-triangle-exclamation',hito:'fa-trophy'};
+
+function renderFeed(containerId, list) {
+  const el = document.getElementById(containerId);
+  if(!el) return;
+  if(!list||!list.length) { el.innerHTML='<div style="text-align:center;padding:2rem;color:var(--text2);font-size:13px"><i class="fas fa-inbox"></i><br>Sin avances registrados aún</div>'; return; }
+  el.innerHTML = list.map(av=>{
+    const initials = (av.autor||'?').split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+    const color = AREA_COLORS[av.area]||'#8B5CF6';
+    const icon = TIPO_ICONS[av.tipo]||'fa-info-circle';
+    return `
+    <div class="update-item">
+      <div class="update-avatar" style="background:${color}">${initials}</div>
+      <div class="update-body">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <strong style="font-size:13px">${av.autor}</strong>
+          <span class="status-badge badge-lila">${(av.area||'').toUpperCase()}</span>
+          ${av.okr?`<span class="status-badge" style="background:#F5F3FF;color:#5B21B6">${av.okr}</span>`:''}
+        </div>
+        <div class="update-text"><i class="fas ${icon}" style="color:${color};margin-right:4px"></i>${av.desc}</div>
+        <div class="update-meta">${av.fecha||''} · ${av.pct||0}% de avance</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ============================================================
+// RENDER CHARTS
+// ============================================================
+function renderCharts() {
+  // Chart Áreas
+  const ctxA = document.getElementById('chart-areas');
+  if(!ctxA) return;
+  if(chartAreas) chartAreas.destroy();
+  chartAreas = new Chart(ctxA, {
+    type: 'bar',
+    data: {
+      labels: AREAS.map(a=>a.nombre.replace('Área ','').replace('Eléctrica','')),
+      datasets:[{
+        label:'Avance %',
+        data: AREAS.map(a=>areaProgress[a.id]||a.progDefault),
+        backgroundColor: AREAS.map(a=>a.color+'CC'),
+        borderColor: AREAS.map(a=>a.color),
+        borderWidth:1.5, borderRadius:6
+      }]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:0,max:100,ticks:{callback:v=>v+'%'}}}}
+  });
+
+  // Chart OKRs status
+  const ctxO = document.getElementById('chart-okrs-status');
+  if(!ctxO) return;
+  if(chartOkrs) chartOkrs.destroy();
+  const allKRs = OKRS_DATA.flatMap(o=>o.krs);
+  const completados = allKRs.filter(k=>k.pct>=100).length;
+  const enCurso = allKRs.filter(k=>k.pct>0&&k.pct<100).length;
+  const pendientes = allKRs.filter(k=>k.pct===0).length;
+  chartOkrs = new Chart(ctxO, {
+    type:'doughnut',
+    data:{
+      labels:['Completados','En curso','Pendientes'],
+      datasets:[{data:[completados,enCurso,pendientes],backgroundColor:['#10B981','#8B5CF6','#E5E7EB'],borderWidth:0}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:12},padding:12}}}}
+  });
+
+  // Chart Tendencia
+  const ctxT = document.getElementById('chart-trend');
+  if(!ctxT) return;
+  if(chartTrend) chartTrend.destroy();
+  chartTrend = new Chart(ctxT, {
+    type:'line',
+    data:{
+      labels:['Q1','Q2','Q3','Q4'],
+      datasets:[{
+        label:'Avance proyectado',
+        data:[25,50,75,95],
+        borderColor:'#8B5CF6',backgroundColor:'rgba(139,92,246,0.1)',fill:true,tension:0.4,pointRadius:5
+      },{
+        label:'Avance real',
+        data:[36,null,null,null],
+        borderColor:'#10B981',backgroundColor:'rgba(16,185,129,0.1)',fill:false,tension:0.4,
+        pointRadius:6,pointBackgroundColor:'#10B981',borderDash:[4,4]
+      }]
+    },
+    options:{responsive:true,maintainAspectRatio:false,scales:{y:{min:0,max:100,ticks:{callback:v=>v+'%'}}}}
+  });
+}
+
+// ============================================================
+// GANTT
+// ============================================================
+function renderGanttBody() {
+  const tbody = document.getElementById('gantt-body');
+  const COLORS = {verde:'#10B981',amarillo:'#F59E0B',rojo:'#EF4444'};
+  tbody.innerHTML = GANTT_TASKS.map(t=>{
+    const statusBadge = t.estado==='verde'?'badge-verde':t.estado==='amarillo'?'badge-amarillo':'badge-rojo';
+    const statusLabel = t.estado==='verde'?'En curso':t.estado==='amarillo'?'Pendiente':'Demorado';
+    const makeBar = (s,e,q) => {
+      if(e===0&&s===0) return '';
+      const col = COLORS[t.estado];
+      return `<div class="gantt-bar" style="left:${s}%;width:${e-s}%;background:${col}DD">${t.tarea.length<20?t.tarea:''}</div>`;
+    };
+    return `<tr class="gantt-row">
+      <td style="font-size:12px;font-weight:500">${t.tarea}</td>
+      <td style="font-size:11px;color:var(--text2)">${t.resp}</td>
+      <td><span class="status-badge ${statusBadge}" style="font-size:10px">${statusLabel}</span></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container">${makeBar(t.q1s,t.q1e,'q1')}</div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container">${makeBar(t.q2s,t.q2e,'q2')}</div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container">${makeBar(t.q3s,t.q3e,'q3')}</div></td>
+      <td class="gantt-bar-cell" style="width:25%"><div class="gantt-bar-container">${makeBar(t.q4s,t.q4e,'q4')}</div></td>
+    </tr>`;
+  }).join('');
+}
+
+function renderGanttChart() {
+  renderGanttBody();
+  const ctx = document.getElementById('chart-gantt-prog');
+  if(!ctx) return;
+  if(chartGantt) chartGantt.destroy();
+  chartGantt = new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels:['Q1','Q2','Q3','Q4'],
+      datasets:[
+        {label:'Planificado',data:[25,50,75,100],backgroundColor:'rgba(139,92,246,0.2)',borderColor:'#8B5CF6',borderWidth:1.5,borderRadius:4},
+        {label:'Real',data:[36,0,0,0],backgroundColor:'rgba(16,185,129,0.4)',borderColor:'#10B981',borderWidth:1.5,borderRadius:4}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,scales:{y:{min:0,max:100,ticks:{callback:v=>v+'%'}}}}
+  });
+}
+
+// ============================================================
+// CALENDARIO
+// ============================================================
+function renderCalendario() {
+  const meses=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  document.getElementById('cal-titulo').textContent = meses[calMes]+' '+calAnio;
+  const grid = document.getElementById('cal-grid');
+  const firstDay = new Date(calAnio, calMes, 1).getDay();
+  const daysInMonth = new Date(calAnio, calMes+1, 0).getDate();
+  const daysInPrev = new Date(calAnio, calMes, 0).getDate();
+  const today = new Date();
+  let html = '';
+  for(let i=0;i<firstDay;i++){
+    const d = daysInPrev - firstDay + 1 + i;
+    html += `<div class="cal-day other-month"><div class="day-num">${d}</div></div>`;
+  }
+  for(let d=1;d<=daysInMonth;d++){
+    const isToday = (today.getDate()===d&&today.getMonth()===calMes&&today.getFullYear()===calAnio);
+    const dateStr = `${calAnio}-${String(calMes+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const dayEvs = eventos.filter(ev=>ev.fecha===dateStr);
+    const evHtml = dayEvs.map(ev=>`<div class="cal-event event-${ev.tipo}" title="${ev.titulo}">${ev.titulo}</div>`).join('');
+    html += `<div class="cal-day${isToday?' today':''}" onclick="openModalEventoFecha('${dateStr}')"><div class="day-num">${d}</div>${evHtml}</div>`;
+  }
+  const total = firstDay + daysInMonth;
+  const remaining = total%7===0?0:7-(total%7);
+  for(let i=1;i<=remaining;i++) html+=`<div class="cal-day other-month"><div class="day-num">${i}</div></div>`;
+  grid.innerHTML = html;
+  renderEventosList();
+}
+
+function renderEventosList() {
+  const el = document.getElementById('eventos-list');
+  if(!el) return;
+  const today = new Date().toISOString().split('T')[0];
+  const proximos = eventos.filter(ev=>ev.fecha>=today).slice(0,10);
+  if(!proximos.length){el.innerHTML='<div style="text-align:center;padding:2rem;color:var(--text2);font-size:13px"><i class="fas fa-calendar-xmark"></i><br>Sin eventos próximos</div>';return;}
+  el.innerHTML = proximos.map(ev=>{
+    const typeClass = `event-${ev.tipo}`;
+    const typeIcon = ev.tipo==='reunion'?'fa-handshake':ev.tipo==='entrega'?'fa-file-alt':'fa-trophy';
+    return `<div style="display:flex;gap:10px;padding:10px 8px;border-bottom:1px solid var(--border);align-items:flex-start">
+      <div style="width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0" class="${typeClass}"><i class="fas ${typeIcon}"></i></div>
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:500">${ev.titulo}</div>
+        <div style="font-size:11px;color:var(--text2)">${ev.fecha} · ${ev.area}</div>
+        ${ev.desc?`<div style="font-size:11px;color:var(--text2);margin-top:2px">${ev.desc}</div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function navMes(dir) { calMes+=dir; if(calMes<0){calMes=11;calAnio--;}if(calMes>11){calMes=0;calAnio++;} renderCalendario(); }
+
+// ============================================================
+// OKRs
+// ============================================================
+function renderOKRs() {
+  const container = document.getElementById('okrs-container');
+  container.innerHTML = OKRS_DATA.map((obj,oi)=>`
+    <div class="card" style="margin-bottom:1.25rem">
+      <div style="background:linear-gradient(135deg,var(--lila-d),var(--lila));padding:1rem 1.25rem;border-radius:10px;color:white;margin-bottom:1rem">
+        <div style="font-size:12px;opacity:0.8;margin-bottom:2px">Objetivo ${oi+1} de 3</div>
+        <div style="font-size:15px;font-weight:500">${obj.objetivo}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        ${obj.krs.map(kr=>{
+          const statusColor = kr.pct>=80?'#10B981':kr.pct>=40?'#F59E0B':'#8B5CF6';
+          return `<div style="display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:10px;background:var(--lavanda-l);border:1px solid var(--lavanda)">
+            <div style="width:52px;height:52px;border-radius:10px;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border)">
+              <div style="font-size:10px;font-weight:600;color:var(--lila-d)">${kr.id}</div>
+              <div style="font-size:16px;font-weight:700;color:${statusColor}">${kr.pct}%</div>
+            </div>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+                <span style="font-size:11px;font-weight:600;color:var(--lila-d);background:white;padding:2px 8px;border-radius:4px;border:1px solid var(--lavanda)">${kr.area}</span>
+                <span style="font-size:11px;color:var(--text2)">Meta: ${kr.target}</span>
+              </div>
+              <div style="font-size:13px;color:var(--text);margin-bottom:6px">${kr.desc}</div>
+              <div class="prog-track" style="height:6px"><div class="prog-fill" style="width:${kr.pct}%;background:${statusColor}"></div></div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// EQUIPO
+// ============================================================
+function renderEquipo() {
+  const grid = document.getElementById('equipo-areas-grid');
+  grid.innerHTML = EQUIPO_AREAS.map(a=>`
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border)">
+        <div style="width:36px;height:36px;border-radius:9px;background:${a.bg};color:${a.color};display:flex;align-items:center;justify-content:center;font-size:16px"><i class="${a.icono}"></i></div>
+        <div style="font-size:14px;font-weight:600;color:${a.color}">${a.nombre}</div>
+      </div>
+      ${a.asesores.map(as=>`
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <div style="width:28px;height:28px;border-radius:50%;background:${a.color}22;color:${a.color};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">${as.charAt(0)}</div>
+          <span style="color:var(--text)">${as}</span>
+          <span class="status-badge badge-amarillo" style="margin-left:auto;font-size:10px">Por incorporar</span>
+        </div>`).join('')}
+    </div>`).join('');
+}
+
+// ============================================================
+// PDF
+// ============================================================
+function generarPDF() {
+  showToast('Generando PDF...');
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF('p','mm','a4');
+  const pageW = doc.internal.pageSize.getWidth();
+
+  // Header
+  doc.setFillColor(109,40,217);
+  doc.rect(0,0,pageW,40,'F');
+  doc.setTextColor(255,255,255);
+  doc.setFontSize(10); doc.text('COMISIÓN TÉCNICA DE INFRAESTRUCTURA · FUNDACIÓN LA LIBERTAD AVANZA · CÓRDOBA',10,12);
+  doc.setFontSize(20); doc.setFont('helvetica','bold');
+  doc.text('Plan Estratégico — Reporte de Avance',10,26);
+  doc.setFontSize(9); doc.setFont('helvetica','normal');
+  doc.text('Generado: '+new Date().toLocaleDateString('es-AR'), 10, 34);
+
+  let y = 52;
+  doc.setTextColor(30,27,75);
+
+  // KPIs
+  if(document.getElementById('inc-kpi').checked) {
+    doc.setFontSize(13); doc.setFont('helvetica','bold');
+    doc.text('Métricas Globales', 10, y); y+=8;
+    const vals = Object.values(areaProgress);
+    const global = vals.length ? Math.round(vals.reduce((a,b)=>a+b,0)/vals.length) : 0;
+    doc.setFontSize(10); doc.setFont('helvetica','normal');
+    doc.setFillColor(237,233,254);
+    doc.roundedRect(10,y,55,18,3,3,'F');
+    doc.roundedRect(70,y,55,18,3,3,'F');
+    doc.roundedRect(130,y,55,18,3,3,'F');
+    doc.setTextColor(109,40,217);
+    doc.setFontSize(16); doc.setFont('helvetica','bold');
+    doc.text(global+'%', 37, y+10, {align:'center'});
+    doc.text('6', 97, y+10, {align:'center'});
+    doc.text(avances.length+'', 157, y+10, {align:'center'});
+    doc.setFontSize(8); doc.setFont('helvetica','normal');
+    doc.text('Avance Global', 37, y+16, {align:'center'});
+    doc.text('Áreas Técnicas', 97, y+16, {align:'center'});
+    doc.text('Actualizaciones', 157, y+16, {align:'center'});
+    y+=28;
+  }
+
+  // OKRs
+  if(document.getElementById('inc-okrs').checked) {
+    doc.setFontSize(13); doc.setFont('helvetica','bold'); doc.setTextColor(30,27,75);
+    doc.text('Estado de OKRs', 10, y); y+=8;
+    doc.setFontSize(9); doc.setFont('helvetica','normal');
+    OKRS_DATA.forEach(obj=>{
+      if(y>260){doc.addPage();y=20;}
+      doc.setFont('helvetica','bold'); doc.setTextColor(109,40,217);
+      doc.text(obj.objetivo.substring(0,80), 10, y); y+=6;
+      doc.setFont('helvetica','normal'); doc.setTextColor(80,80,80);
+      obj.krs.forEach(kr=>{
+        if(y>270){doc.addPage();y=20;}
+        doc.text(`  ${kr.id} [${kr.area}] — ${kr.desc.substring(0,70)} — ${kr.pct}%`, 10, y); y+=5;
+      });
+      y+=3;
+    });
+  }
+
+  // Avances
+  if(document.getElementById('inc-avances').checked && avances.length) {
+    if(y>240){doc.addPage();y=20;}
+    doc.setFontSize(13); doc.setFont('helvetica','bold'); doc.setTextColor(30,27,75);
+    doc.text('Últimos Avances Registrados', 10, y); y+=8;
+    doc.setFontSize(9); doc.setFont('helvetica','normal');
+    avances.slice(0,15).forEach(av=>{
+      if(y>270){doc.addPage();y=20;}
+      doc.setTextColor(109,40,217); doc.text(`[${(av.area||'').toUpperCase()}]`, 10, y);
+      doc.setTextColor(30,27,75); doc.text(`${av.autor} — ${av.desc.substring(0,70)} (${av.pct||0}%)`, 35, y);
+      y+=5;
+    });
+  }
+
+  // Footer
+  doc.setFontSize(8); doc.setTextColor(150,150,150);
+  doc.text('Comisión Técnica de Infraestructura · Fundación La Libertad Avanza · Córdoba · Documento confidencial', pageW/2, 290, {align:'center'});
+
+  doc.save('PlanEstrategico_LLA_Cordoba_'+new Date().toISOString().split('T')[0]+'.pdf');
+  showToast('✓ PDF generado y descargado');
+}
+
+// ============================================================
+// MODAL
+// ============================================================
+function openModalEvento() {
+  document.getElementById('ev-fecha').value = new Date().toISOString().split('T')[0];
+  document.getElementById('modal-evento').classList.add('open');
+}
+function openModalEventoFecha(fecha) {
+  document.getElementById('ev-fecha').value = fecha;
+  document.getElementById('modal-evento').classList.add('open');
+}
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+document.addEventListener('click', e=>{ if(e.target.classList.contains('modal-overlay')) e.target.classList.remove('open'); });
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2800);
+}
+
+// ============================================================
+// REFRESH
+// ============================================================
+function refreshAll() { loadAvances(); loadEventos(); showToast('Datos actualizados'); }
+
+// ============================================================
+// INIT
+// ============================================================
+window.addEventListener('DOMContentLoaded', ()=>{
+  // Header date
+  document.getElementById('header-date').textContent = new Date().toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('rep-fecha').textContent = new Date().toLocaleDateString('es-AR');
+
+  // Render static sections
+  renderAreas();
+  renderOKRs();
+  renderEquipo();
+  renderGanttBody();
+  calcProgress();
+  updateKPIs();
+  renderFeed('feed-dashboard',[]);
+  renderFeed('feed-registrar',[]);
+  setTimeout(renderCharts, 200);
+
+  // Calendar
+  const today = new Date();
+  calMes = today.getMonth(); calAnio = today.getFullYear();
+
+  // Load from Firebase
+  loadAvances();
+  loadEventos();
+});
+</script>
+
+
+</body></html>
